@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}">
+  <!-- <meta charset="UTF-8">
+  <title>Home | Gov PEO</title> -->
+  <!-- <link rel="stylesheet" href="css"> -->
+</head>
+<body>
+  <h1>Welcome to Gov PEO</h1>
+  <p><a th:href="@{/users}">View Users</a></p>
+  <form th:action="@{/logout}" method="post">
+    <button type="submit">Log Out</button>
+  </form>
+</body>
+</html>
