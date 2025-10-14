@@ -1,0 +1,52 @@
+login
+
+    admin 
+        add user
+            admin
+            contractor
+            engineer
+            viewer
+        list user
+            edit/delete user
+
+        list projects
+            delete projects
+        add Project
+        view project
+            add/remove contractor
+            edit project 
+                name
+                location
+                status
+                start/end date
+                creator
+                date of creation
+        
+    contractor
+        list project/s
+        view project
+
+    engineer
+
+
+    viewer
+
+logout
+
+actions: 
+
+    add/delete user
+    edit user
+    view user
+
+    add/delete project
+    edit project
+    view project
+
+    add/remove engineer/contractor
+    
+        
+
+LIST OF PROJECT
+ ACTION - > View Project -> Add Engineer -> list of engineer (role = 3)
+		-> can identify the engineers. 	
