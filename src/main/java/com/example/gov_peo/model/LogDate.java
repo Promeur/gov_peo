@@ -25,7 +25,7 @@ public class LogDate {
     
     @Column(name = "log_type_id")
     private Integer log_type_id;
-    
+
     @Column(name = "log_action_id")
     private Integer log_action_id;
     

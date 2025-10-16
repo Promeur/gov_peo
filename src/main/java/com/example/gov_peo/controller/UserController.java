@@ -13,12 +13,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.web.bind.anno
 
 import java.security.SecureRandom;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import com.example.gov_peo.model.User;
 import com.example.gov_peo.repository.UserRepository;
 
 import com.example.gov_peo.model.LogDate;
 import com.example.gov_peo.repository.LogDateRepository;
+
+import com.example.gov_peo.model.LogSummary;
+import com.example.gov_peo.repository.LogSummaryRepository;
 
 import java.util.List;
 
@@ -37,6 +42,9 @@ public class UserController {
     
     @Autowired
     private LogDateRepository logdateRepo;
+    
+    @Autowired
+    private LogSummaryRepository logsummaryRepo;
     
     @Autowired
     private PasswordEncoder passEncoder;
@@ -77,10 +85,12 @@ public class UserController {
     
     //handle form submission
     @PostMapping("/users/add")
-    public String addUser(@ModelAttribute User user, LogDate log_date, Model model){
+    public String addUser(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, Model model){
         
         //username
         String username = generateUsername(user.getFirstname(), user.getLastname());
+        
+        String userFullName = "";
         
         User existingUser = repo.findByUsername(username);
         if(existingUser != null){
@@ -90,6 +100,13 @@ public class UserController {
         }
         
         user.setUsername(username);
+        userFullName = user.getLastname() + ", " + user.getFirstname() + " " + user.getMiddlename();
+        if(user.getSuffix() != null){
+            userFullName = user.getLastname() + ", " + user.getFirstname() + " " + user.getMiddlename() + ", " + user.getSuffix();
+        }
+
+        
+        
         
         //password
 //        String password = "1234";
@@ -105,12 +122,15 @@ public class UserController {
 //        System.out.println(username + "/" + password);
 
         saveUser(user);
-        saveLogDate(log_date);
+        saveAddUserLogs(log_date, log_summary, userFullName, username);
+        
         return "redirect:/users";
     }
     
     @PostMapping("/users/username")
-    public String enterUsername(@ModelAttribute User user, LogDate log_date, Model model){
+    public String enterUsername(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, Model model){
+        String username = user.getUsername();
+        String userFullName = "";
         User existingUser = repo.findByUsername(user.getUsername());
         if (existingUser != null) {
             // Redirect to manual username entry page
@@ -119,35 +139,49 @@ public class UserController {
                     "Auto-generated username already exists. Please enter your own username.");
             return "username";
         }
+        
+        user.setUsername(username);
+        userFullName = user.getLastname() + ", " + user.getFirstname() + " " + user.getMiddlename();
+        if(user.getSuffix() != null){
+            userFullName = user.getLastname() + ", " + user.getFirstname() + " " + user.getMiddlename() + ", " + user.getSuffix();
+        }
 
         // Otherwise, proceed with save
         saveUser(user);
-        saveLogDate(log_date);
+        saveAddUserLogs(log_date, log_summary, userFullName, username);
         return "redirect:/users";
     }
     
     private void saveUser(User user){
         String password = "1234";
-        
         String hashPass = passEncoder.encode(password);
-        user.setPassword(hashPass);
-        
+        user.setPassword(hashPass);       
         //timestamp
         user.setCreatedAt(java.time.LocalDateTime.now());
-        
         
         repo.save(user);
         
         System.out.println(user.getUsername() + "/" + password);
-        
     }
     
-    private void saveLogDate(LogDate log_date){
-        log_date.setLogDateTime(java.time.LocalDateTime.now());
+    private void saveAddUserLogs(LogDate log_date, LogSummary log_summary, String fullname, String username){
+        LocalDateTime logDateTime = java.time.LocalDateTime.now();
+
+        log_date.setLogDateTime(logDateTime);
         log_date.setLogActionId(1);
         log_date.setLogTypeId(1);
         
         logdateRepo.save(log_date);
+        
+        log_summary.setLogDateId(log_date.getId());
+        log_summary.setLogActionId(1);
+        log_summary.setLogTypeId(1);
+        log_summary.setDetails("Added user "+username+" ("+fullname+")");
+        
+        logsummaryRepo.save(log_summary);
+
+        // LocalDateTime logDateTimeId = logdateRepo.findByDateTime(logDateTime).getId();
+
     }
     
     private String generateUsername(String firstname, String lastname){
