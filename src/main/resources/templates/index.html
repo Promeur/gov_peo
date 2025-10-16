@@ -7,7 +7,8 @@
 </head>
 <body>
   <h1>Welcome to Gov PEO</h1>
-  <p><a th:href="@{/users}">View Users</a></p>
+  <a href=""><button>Profile</button></a>
+  <a th:href="@{/users}"><button>View Users</button></a>
   <form th:action="@{/logout}" method="post">
     <button type="submit">Log Out</button>
   </form>

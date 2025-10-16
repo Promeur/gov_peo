@@ -9,11 +9,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.beans.factory.annotation.Autowired;
+// import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.web.bind.anno
 
 import java.security.SecureRandom;
-import java.time.LocalDate;
+// import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.example.gov_peo.model.User;
@@ -58,15 +58,9 @@ public class UserController {
     
     //users.html
     
-    @GetMapping("/login")
-    public String login(){
-        return "login";
-    }
     
-    @GetMapping("/")
-    public String home() {
-        return "index"; // loads index.html from templates/
-    }
+    
+    
     
     //list users
     @GetMapping("/users")
