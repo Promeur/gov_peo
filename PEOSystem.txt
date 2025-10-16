@@ -21,6 +21,7 @@ login
                 start/end date
                 creator
                 date of creation
+<<<<<<< HEAD
         logs
             date
                 user
@@ -32,6 +33,8 @@ login
                     edit project details
                     add/remove contractor/engineer(s)
                     delete project(s)
+=======
+>>>>>>> login-adduser
         
     contractor
         list project/s
