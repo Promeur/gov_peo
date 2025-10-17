@@ -52,6 +52,7 @@ public class PagesController {
         model.addAttribute("username", loggedUser.getUsername());
         model.addAttribute("lastname", loggedUser.getLastname());
         model.addAttribute("firstname", loggedUser.getFirstname());
+        model.addAttribute("role_id", loggedUser.getRoleId());
         return "dashboard";
     }
     

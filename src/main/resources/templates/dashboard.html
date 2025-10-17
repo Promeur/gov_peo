@@ -10,7 +10,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <div class="container-fluid text-center">
 
             <h1>Welcome, <span th:text="${firstname}"></span> <span th:text="${lastname}"></span>!</h1>
-        
+            <p>Role: 
+                <span th:if="${role_id == 1}">Admin</span>
+                <span th:if="${role_id == 2}">Contractor</span>
+                <span th:if="${role_id == 3}">Engineer</span>
+                <span th:if="${role_id == 4}">Viewer</span>
+            </p>  
+
             <a href=""><button>Profile</button></a>
             <a th:href="@{/users}"><button>View Users</button></a>
             <form th:action="@{/logout}" method="post">

@@ -56,6 +56,7 @@ public class SecurityConfig {
 //            .httpBasic(basic -> basic.disable()); // Disable HTTP Basic
                 
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/users/add").hasRole("Admin")
                 .requestMatchers("/login","/css/**","/js/**", "/images/**").permitAll()
                 .anyRequest().authenticated()
             )

@@ -5,10 +5,14 @@
 package com.example.gov_peo.config;
 
 import com.example.gov_peo.model.User;
+//import com.example.gov_peo.model.Roles;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 /**
  *
@@ -24,7 +28,9 @@ public class CustomUserDetails implements UserDetails {
     
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities(){
-        return Collections.emptyList();
+//        return Collections.emptyList();
+        String roleName = "ROLE_" + user.getRole().getName();
+        return List.of(new SimpleGrantedAuthority(roleName));
     }
 
     @Override
@@ -42,6 +48,12 @@ public class CustomUserDetails implements UserDetails {
     }
     public String getFirstname(){
         return user.getFirstname();
+    }
+    public int getRoleId(){
+        return user.getRole().getId();
+    }
+    public String getRoleName(){
+        return user.getRole().getName();
     }
     
     @Override

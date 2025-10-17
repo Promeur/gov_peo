@@ -23,12 +23,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <label for="suffix">Suffix:</label>
                 <input type="text" th:field="*{suffix}" placeholder="Ex: Jr., II, etc. Leave Blank if None"><br><br>
 
-                <label for="roleId">Role:</label>
-                <select th:field="*{roleId}" id="role">
-                    <option value="1">Admin</option>
-                    <option value="2">Contractor</option>
-                    <option value="3">Engineer</option>
-                    <option value="4">Viewer</option>   
+                <label for="role">Role:</label>
+                <select th:field="*{role}" id="role">
+                    <option value="">--SELECT ROLE--</option>
+                    <option th:each="role : ${roles}"
+                            th:value="${role.id}"
+                            th:text="${role.name}">
+                    </option>   
                 </select>
 
                 <button type="submit">Add User</button>

@@ -12,12 +12,18 @@ import org.springframework.ui.Model;
 // import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.web.bind.anno
 
+import org.springframework.security.core.Authentication;
 import java.security.SecureRandom;
 // import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import com.example.gov_peo.config.CustomUserDetails;
+
 import com.example.gov_peo.model.User;
 import com.example.gov_peo.repository.UserRepository;
+
+import com.example.gov_peo.model.Roles;
+import com.example.gov_peo.repository.RolesRepository;
 
 import com.example.gov_peo.model.LogDate;
 import com.example.gov_peo.repository.LogDateRepository;
@@ -39,6 +45,9 @@ public class UserController {
     
     @Autowired
     private UserRepository repo;
+    
+    @Autowired
+    private RolesRepository rolesRepo;
     
     @Autowired
     private LogDateRepository logdateRepo;
@@ -72,8 +81,15 @@ public class UserController {
     
     //show add user form
     @GetMapping("/users/add")
-    public String showAddUserForm(Model model){
+    public String showAddUserForm(Model model, Authentication authentication){
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+
+        if(userDetails.getRoleId() != 1){
+            return "redirect:/users";
+        }
+        
         model.addAttribute("user", new User());
+        model.addAttribute("roles", rolesRepo.findAll());
         return "createuser";
     }
     
