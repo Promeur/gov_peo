@@ -3,7 +3,8 @@
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
 -->
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <head th:replace="~{fragments :: head}"></head>
     
     <body>
@@ -18,7 +19,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
             </p>  
 
             <a href=""><button>Profile</button></a>
-            <a th:href="@{/users}"><button>View Users</button></a>
+            <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
+                <a th:href="@{/users}"><button>View Users</button></a>
+            </span>
+            
             <form th:action="@{/logout}" method="post">
                 <button type="submit">Log Out</button>
             </form>
