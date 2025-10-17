@@ -73,8 +73,27 @@ public class UserController {
     
     //list users
     @GetMapping("/users")
-    public String listUsers(Model model){
+    public String listUsers(Model model, Authentication authentication){
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+        
+        switch(userDetails.getRoleId()){
+            case 2:
+                return "redirect:/dashboard";
+            case 3:
+                return "redirect:/dashboard";
+//                break;
+            default:
+                break;
+        }
+
+        // if(userDetails.getRoleId() != 1 || userDetails.getRoleId() != 4){
+        //     return "redirect:/dashboard";
+        // }else if(userDetails.getRoleId() != 4){
+        //     return "redirect:/dashboard";
+        // }
+        
         model.addAttribute("users", repo.findAll());
+        model.addAttribute("roles", rolesRepo.findAll());
         System.out.println("🟢 /users endpoint called");
         return "users";
     }
