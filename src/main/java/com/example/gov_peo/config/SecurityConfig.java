@@ -12,7 +12,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
 
 //import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 //import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
@@ -74,6 +76,9 @@ public class SecurityConfig {
                 .deleteCookies("JSESSIONID")
 //                .permitAll()
             )
+            .exceptionHandling(ex -> ex
+                .accessDeniedHandler(accessDeniedHandler())
+            )
             .sessionManagement(session -> session
                 .maximumSessions(1)
                 .expiredUrl("/login?expired")
@@ -92,6 +97,13 @@ public class SecurityConfig {
 //        );
 //        
         return http.build();
+    }
+    
+    @Bean
+    public AccessDeniedHandler accessDeniedHandler(){
+        return (request, response, accessDeniedException) -> {
+            response.sendRedirect("/users");
+        };
     }
     
 }

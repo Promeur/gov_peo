@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 //import org.springframework.web.bind.anno
 
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import java.security.SecureRandom;
 // import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -107,12 +108,31 @@ public class UserController {
     //show add user form
     @GetMapping("/users/add")
     public String showAddUserForm(Model model, Authentication authentication){
-        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-
-        if(userDetails.getRoleId() != 1){
-            return "redirect:/users";
-        }
         
+//        if(!authentication.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_Admin"))){
+//            if(authentication.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_Viewer"))){
+//                return "redirect:/users";
+//            }
+//            return "redirect:/dashboard";
+//        }
+        
+//        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+
+//        if(userDetails.getRoleId() != 1){
+//            return "redirect:/users";
+//        }
+//        switch(userDetails.getRoleId()){
+//            case 2:
+//                return "redirect:/dashboard";
+//            case 3:
+//                return "redirect:/dashboard";
+////                break;
+//            case 4:
+//                return "redirect:/users";
+//            default:
+//                break;
+//        }
+//        
         model.addAttribute("user", new User());
         model.addAttribute("roles", rolesRepo.findAll());
         return "createuser";

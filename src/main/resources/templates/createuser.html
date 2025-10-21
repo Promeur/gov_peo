@@ -24,7 +24,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <input type="text" th:field="*{suffix}" placeholder="Ex: Jr., II, etc. Leave Blank if None"><br><br>
 
                 <label for="role">Role:</label>
-                <select th:field="*{role}" id="role">
+                <select th:field="*{role}" id="role" required>
                     <option value="">--SELECT ROLE--</option>
                     <option th:each="role : ${roles}"
                             th:value="${role.id}"
