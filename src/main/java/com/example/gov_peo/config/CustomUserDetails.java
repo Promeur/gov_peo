@@ -43,6 +43,9 @@ public class CustomUserDetails implements UserDetails {
         return user.getUsername();
     }
     
+    public int getId(){
+        return user.getId();
+    }
     public String getLastname(){
         return user.getLastname();
     }

@@ -31,6 +31,9 @@ import com.example.gov_peo.repository.LogDateRepository;
 import com.example.gov_peo.model.LogSummary;
 import com.example.gov_peo.repository.LogSummaryRepository;
 
+import com.example.gov_peo.model.UserLogs;
+import com.example.gov_peo.repository.UserLogsRepository;
+
 import java.util.List;
 
 //@RestController
@@ -54,6 +57,9 @@ public class UserController {
     
     @Autowired
     private LogSummaryRepository logsummaryRepo;
+    
+    @Autowired
+    private UserLogsRepository userlogsRepo;
     
     @Autowired
     private PasswordEncoder passEncoder;
@@ -114,7 +120,9 @@ public class UserController {
     
     //handle form submission
     @PostMapping("/users/add")
-    public String addUser(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, Model model){
+    public String addUser(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, UserLogs user_logs, Model model, Authentication authentication){
+        
+        
         
         //username
         String username = generateUsername(user.getFirstname(), user.getLastname());
@@ -134,30 +142,14 @@ public class UserController {
             userFullName = user.getLastname() + ", " + user.getFirstname() + " " + user.getMiddlename() + ", " + user.getSuffix();
         }
 
-        
-        
-        
-        //password
-//        String password = "1234";
-//        
-//        String hashPass = passEncoder.encode(password);
-//        user.setPassword(hashPass);
-//        
-//        //timestamp
-//        user.setCreatedAt(java.time.LocalDateTime.now());
-//        
-//        repo.save(user);
-//        
-//        System.out.println(username + "/" + password);
-
         saveUser(user);
-        saveAddUserLogs(log_date, log_summary, userFullName, username);
+        saveAddUserLogs(user, log_date, log_summary, user_logs, userFullName, username, authentication);
         
         return "redirect:/users";
     }
     
     @PostMapping("/users/username")
-    public String enterUsername(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, Model model){
+    public String enterUsername(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, UserLogs user_logs, Model model, Authentication authentication){
         String username = user.getUsername();
         String userFullName = "";
         User existingUser = repo.findByUsername(user.getUsername());
@@ -177,7 +169,7 @@ public class UserController {
 
         // Otherwise, proceed with save
         saveUser(user);
-        saveAddUserLogs(log_date, log_summary, userFullName, username);
+        saveAddUserLogs(user, log_date, log_summary, user_logs, userFullName, username, authentication);
         return "redirect:/users";
     }
     
@@ -193,7 +185,9 @@ public class UserController {
         System.out.println(user.getUsername() + "/" + password);
     }
     
-    private void saveAddUserLogs(LogDate log_date, LogSummary log_summary, String fullname, String username){
+    private void saveAddUserLogs(User user, LogDate log_date, LogSummary log_summary, UserLogs user_logs, String fullname, String username, Authentication authentication){
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+        
         LocalDateTime logDateTime = java.time.LocalDateTime.now();
 
         log_date.setLogDateTime(logDateTime);
@@ -206,8 +200,26 @@ public class UserController {
         log_summary.setLogActionId(1);
         log_summary.setLogTypeId(1);
         log_summary.setDetails("Added user "+username+" ("+fullname+")");
+        log_summary.setChangedBy(userDetails.getId());
         
         logsummaryRepo.save(log_summary);
+        
+        user_logs.setUserId(user.getId());
+        user_logs.setLogTypeId(1);
+        user_logs.setLogActionId(1);
+        user_logs.setLogDateId(log_date.getId());
+        user_logs.setLogSummaryId(log_summary.getId());
+        user_logs.setRoleId(user.getRole().getId());
+        user_logs.setUsername(user.getUsername());
+        user_logs.setPassword(user.getPassword());
+        user_logs.setLastname(user.getLastname());
+        user_logs.setFirstname(user.getFirstname());
+        user_logs.setMiddlename(user.getMiddlename());
+        user_logs.setSuffix(user.getSuffix());
+        user_logs.setCreatedAt(user.getCreatedAt());
+        
+        userlogsRepo.save(user_logs);
+        
 
         // LocalDateTime logDateTimeId = logdateRepo.findByDateTime(logDateTime).getId();
 
