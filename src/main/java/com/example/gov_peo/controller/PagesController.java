@@ -52,8 +52,23 @@ public class PagesController {
         model.addAttribute("username", loggedUser.getUsername());
         model.addAttribute("lastname", loggedUser.getLastname());
         model.addAttribute("firstname", loggedUser.getFirstname());
+        model.addAttribute("suffix", loggedUser.getSuffix());
         model.addAttribute("role_id", loggedUser.getRoleId());
         return "dashboard";
+    }
+
+    @GetMapping("/profile")
+    public String profile(@AuthenticationPrincipal CustomUserDetails loggedUserProfile, Model model){
+        
+        model.addAttribute("username", loggedUserProfile.getUsername());
+        model.addAttribute("lastname", loggedUserProfile.getLastname());
+        model.addAttribute("firstname", loggedUserProfile.getFirstname());
+        model.addAttribute("middlename", loggedUserProfile.getMiddlename());
+        model.addAttribute("suffix", loggedUserProfile.getSuffix());
+        model.addAttribute("role_name", loggedUserProfile.getRoleName());
+        
+        return "userprofile";
+        
     }
     
 }

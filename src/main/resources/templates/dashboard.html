@@ -18,7 +18,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <span th:if="${role_id == 4}">Viewer</span>
             </p>  
 
-            <a href=""><button>Profile</button></a>
+            <a th:href="@{/profile}"><button>Profile</button></a>
             <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
                 <a th:href="@{/users}"><button>View Users</button></a>
             </span>

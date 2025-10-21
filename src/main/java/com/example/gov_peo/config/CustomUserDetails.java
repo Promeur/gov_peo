@@ -52,6 +52,12 @@ public class CustomUserDetails implements UserDetails {
     public String getFirstname(){
         return user.getFirstname();
     }
+    public String getMiddlename(){
+        return user.getMiddlename();
+    }
+    public String getSuffix(){
+        return user.getSuffix();
+    }
     public int getRoleId(){
         return user.getRole().getId();
     }
