@@ -31,11 +31,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                             th:text="${role.name}">
                     </option>   
                 </select>
+                <br><br>
 
                 <button type="submit">Add User</button>
+                
             </form>
-
-            <a th:href="@{/users}">Back</a>
+            
+            <a th:href="@{/users}"><button>Back</button></a>
+            
 
         </div>
     </body>

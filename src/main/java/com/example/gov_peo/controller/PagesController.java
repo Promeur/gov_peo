@@ -54,6 +54,8 @@ public class PagesController {
         model.addAttribute("firstname", loggedUser.getFirstname());
         model.addAttribute("suffix", loggedUser.getSuffix());
         model.addAttribute("role_id", loggedUser.getRoleId());
+
+        model.addAttribute("title","Dashboard | Project Management System (PEO-GOV)");
         return "dashboard";
     }
 
