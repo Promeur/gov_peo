@@ -25,11 +25,12 @@ import org.springframework.security.core.context.SecurityContextHolder;
 public class LoginController {
     
     @GetMapping("/login")
-    public String login(){
+    public String login(Model model){
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if(auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken)){
             return "redirect:/dashboard";
         }
+        model.addAttribute("title", "Log In | Project Management System");
         return "/login";
     }
     

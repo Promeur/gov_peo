@@ -27,8 +27,8 @@ import com.example.gov_peo.config.CustomUserDetails;
 @Controller
 public class PagesController {
     
-//    @Autowired
-//    private UserRepository userRepo;
+    @Autowired
+    private UserRepository userRepo;
     
     @GetMapping("/")
     public String home() {
@@ -62,15 +62,23 @@ public class PagesController {
     @GetMapping("/profile")
     public String profile(@AuthenticationPrincipal CustomUserDetails loggedUserProfile, Model model){
         
-        model.addAttribute("username", loggedUserProfile.getUsername());
-        model.addAttribute("lastname", loggedUserProfile.getLastname());
-        model.addAttribute("firstname", loggedUserProfile.getFirstname());
-        model.addAttribute("middlename", loggedUserProfile.getMiddlename());
-        model.addAttribute("suffix", loggedUserProfile.getSuffix());
-        model.addAttribute("role_name", loggedUserProfile.getRoleName());
+        User currentUser = userRepo.findById(loggedUserProfile.getId());
         
+        String name = currentUser.getLastname()+", "+currentUser.getFirstname();
+        
+        model.addAttribute("username", currentUser.getUsername());
+        model.addAttribute("password", currentUser.getPassword());
+        model.addAttribute("lastname", currentUser.getLastname());
+        model.addAttribute("firstname", currentUser.getFirstname());
+        model.addAttribute("middlename", currentUser.getMiddlename());
+        model.addAttribute("suffix", currentUser.getSuffix());
+        model.addAttribute("role_name", currentUser.getRole().getName());
+        
+        model.addAttribute("title", name+" | Project Management System");
         return "userprofile";
         
     }
+    
+    
     
 }

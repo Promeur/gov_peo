@@ -14,7 +14,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <div class="container-fluid text-center">
             <h2>Your Profile</h2>
             <div class="container w-25 text-start">
-                <button>Edit Profile</button>
+                <a th:href="@{/profile/edit}"><button>Edit Profile</button></a>
+                <a th:href="@{/dashboard}"><button>Back</button></a><br><br>
+
+                
+                    <h4><strong>Username</strong>: <span th:text="${username}"></span></h4>
+                    <a href=""><button>Change Password</button></a><br><br>
+                
                 <p>
                     <strong>Last Name</strong>: <span th:text="${lastname}"></span><br>
                     <strong>First Name</strong>: <span th:text="${firstname}"></span><br>

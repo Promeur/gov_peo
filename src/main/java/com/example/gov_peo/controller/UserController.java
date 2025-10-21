@@ -7,6 +7,7 @@ package com.example.gov_peo.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 // import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,7 @@ import org.springframework.ui.Model;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import java.security.SecureRandom;
 // import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -101,6 +103,8 @@ public class UserController {
         
         model.addAttribute("users", repo.findAll());
         model.addAttribute("roles", rolesRepo.findAll());
+        model.addAttribute("title", "Users List | Project Management System");
+        
         System.out.println("🟢 /users endpoint called");
         return "users";
     }
@@ -191,6 +195,79 @@ public class UserController {
         saveUser(user);
         saveAddUserLogs(user, log_date, log_summary, user_logs, userFullName, username, authentication);
         return "redirect:/users";
+    }
+    
+    @GetMapping("/profile/edit")
+    public String editProfileForm(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
+        
+        model.addAttribute("id", loggedInUser.getId());
+        
+        User currentUser = repo.findById(loggedInUser.getId());
+        
+        model.addAttribute("username", currentUser.getUsername());
+        model.addAttribute("lastname", currentUser.getLastname());
+        model.addAttribute("firstname", currentUser.getFirstname());
+        model.addAttribute("middlename", currentUser.getMiddlename());
+        model.addAttribute("suffix", currentUser.getSuffix());
+//        model.addAttribute("role_name", loggedInUser.getRoleName());
+        
+        model.addAttribute("user", currentUser);
+        return "editprofile";
+        
+    }
+    
+    @PostMapping("/profile/edit")
+    public String editProfile(@AuthenticationPrincipal CustomUserDetails loggedInUser, 
+                                @ModelAttribute("user") User updatedUser, 
+                                RedirectAttributes redirectAttributes){
+        
+        User currentUser = repo.findById(loggedInUser.getId());
+        
+        currentUser.setUsername(updatedUser.getUsername());
+        currentUser.setLastname(updatedUser.getLastname());
+        currentUser.setFirstname(updatedUser.getFirstname());
+        currentUser.setMiddlename(updatedUser.getMiddlename());
+        currentUser.setSuffix(updatedUser.getSuffix());
+        
+        try{
+            repo.save(currentUser);
+            return "redirect:/profile?success";
+        }catch(Exception e){
+            redirectAttributes.addFlashAttribute("error", "An Error Occurred!");
+            return "redirect:/profile/edit?error";
+        }
+        
+    }
+    
+    @GetMapping("/profile/password")
+    public String editPasswordForm(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
+        
+        User currentUser = repo.findById(loggedInUser.getId());
+        
+        model.addAttribute("user", currentUser);
+        
+        model.addAttribute("title", "Change Password");
+        return "editpassword";
+        
+    }
+    
+    @PostMapping("/profile/password")
+    public String editPassword(@AuthenticationPrincipal CustomUserDetails loggedInUser,
+                                @ModelAttribute("user") User updatedUser,
+                                RedirectAttributes redirectAttributes){
+        
+        User currentUser = repo.findById(loggedInUser.getId());
+        
+        currentUser.setPassword(updatedUser.getPassword());
+        
+        try{
+            repo.save(currentUser);
+            return "redirect:/profile?passwordchangesuccess";
+        }catch(Exception e){
+            redirectAttributes.addFlashAttribute("error", "Invalid Password");
+            return "redirect:/profile/password?error";
+        }
+        
     }
     
     private void saveUser(User user){
