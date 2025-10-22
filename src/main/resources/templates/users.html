@@ -39,7 +39,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 </thead>
                 <tbody>
                     <tr th:each="user : ${users}">
-                        <td><a th:href="@{/}">View</a></td>
+                        <td>
+                            <a th:href="@{/}"><button class="">View</button></a>
+                            <span sec:authorize="hasRole('Admin')">
+                                <a th:href="@{/}"><button class="">Edit</button></a>
+                                <a th:href="@{/}"><button class="button-warning">Remove</button></a>
+                            </span>
+                            
+                        </td>
                         <td th:text="${user.id}"></td>
                         <!-- <td th:text="${user.firstname}"></td>
                         <td th:text="${user.middlename}"></td>
