@@ -217,20 +217,44 @@ public class UserController {
     }
     
     @PostMapping("/profile/edit")
-    public String editProfile(@AuthenticationPrincipal CustomUserDetails loggedInUser, 
-                                @ModelAttribute("user") User updatedUser, 
-                                RedirectAttributes redirectAttributes){
+    public String editProfile(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser, 
+            @ModelAttribute("user") User updatedUser,
+            LogDate log_date, 
+            LogSummary log_summary, 
+            UserLogs user_logs, 
+            RedirectAttributes redirectAttributes){
         
         User currentUser = repo.findById(loggedInUser.getId());
         
-        currentUser.setUsername(updatedUser.getUsername());
+        String username = updatedUser.getUsername();
+        String fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename();
+        if(updatedUser.getSuffix() != null){
+            fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename() + ", " + updatedUser.getSuffix();
+        }
+        String details = "User "+username+" edited their basic user information ("+fullname+")";
+//        String details = "Edited User "+
+        
+        currentUser.setUsername(username);
         currentUser.setLastname(updatedUser.getLastname());
         currentUser.setFirstname(updatedUser.getFirstname());
         currentUser.setMiddlename(updatedUser.getMiddlename());
         currentUser.setSuffix(updatedUser.getSuffix());
         
+        
+        
         try{
             repo.save(currentUser);
+            saveEditCurrentUserLogs(
+                    currentUser, 
+                    log_date, 
+                    log_summary, 
+                    user_logs, 
+//                    fullname, 
+//                    username, 
+                    details, 
+                    loggedInUser
+            );
             return "redirect:/profile?success";
         }catch(Exception e){
             redirectAttributes.addFlashAttribute("error", "An Error Occurred!");
@@ -247,22 +271,44 @@ public class UserController {
         model.addAttribute("user", currentUser);
         
         model.addAttribute("title", "Change Password");
+        
         return "editpassword";
         
     }
     
     @PostMapping("/profile/password")
-    public String editPassword(@AuthenticationPrincipal CustomUserDetails loggedInUser,
-                                @ModelAttribute("user") User updatedUser,
-                                RedirectAttributes redirectAttributes){
+    public String editPassword(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @ModelAttribute("user") User updatedUser,
+            LogDate log_date, 
+            LogSummary log_summary, 
+            UserLogs user_logs,
+            RedirectAttributes redirectAttributes){
         
         User currentUser = repo.findById(loggedInUser.getId());
+        String username = currentUser.getUsername();
+        String fullname = currentUser.getLastname() + ", " + currentUser.getFirstname() + " " + currentUser.getMiddlename();
+        if(updatedUser.getSuffix() != null){
+            fullname = currentUser.getLastname() + ", " + currentUser.getFirstname() + " " + currentUser.getMiddlename() + ", " + currentUser.getSuffix();
+        }
+        String details = "User "+username+" changed their password ("+fullname+")";
+        
         String hashEditedPass = passEncoder.encode(updatedUser.getPassword());
         
         currentUser.setPassword(hashEditedPass);
         
         try{
             repo.save(currentUser);
+            saveEditCurrentUserLogs(
+                    currentUser, 
+                    log_date, 
+                    log_summary, 
+                    user_logs, 
+//                    fullname, 
+//                    username, 
+                    details, 
+                    loggedInUser
+            );
             return "redirect:/profile?passwordchangesuccess";
         }catch(Exception e){
             redirectAttributes.addFlashAttribute("error", "Invalid Password");
@@ -305,6 +351,54 @@ public class UserController {
         user_logs.setUserId(user.getId());
         user_logs.setLogTypeId(1);
         user_logs.setLogActionId(1);
+        user_logs.setLogDateId(log_date.getId());
+        user_logs.setLogSummaryId(log_summary.getId());
+        user_logs.setRoleId(user.getRole().getId());
+        user_logs.setUsername(user.getUsername());
+        user_logs.setPassword(user.getPassword());
+        user_logs.setLastname(user.getLastname());
+        user_logs.setFirstname(user.getFirstname());
+        user_logs.setMiddlename(user.getMiddlename());
+        user_logs.setSuffix(user.getSuffix());
+        user_logs.setCreatedAt(user.getCreatedAt());
+        
+        userlogsRepo.save(user_logs);
+        
+
+        // LocalDateTime logDateTimeId = logdateRepo.findByDateTime(logDateTime).getId();
+
+    }
+    
+    private void saveEditCurrentUserLogs(
+            User user, 
+            LogDate log_date, 
+            LogSummary log_summary, 
+            UserLogs user_logs, 
+//            String fullname, 
+//            String username, 
+            String log_summaryDetails, 
+            @AuthenticationPrincipal CustomUserDetails loggedInUser){
+//        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+        
+        LocalDateTime logDateTime = java.time.LocalDateTime.now();
+
+        log_date.setLogDateTime(logDateTime);
+        log_date.setLogActionId(2);
+        log_date.setLogTypeId(1);
+        
+        logdateRepo.save(log_date);
+        
+        log_summary.setLogDateId(log_date.getId());
+        log_summary.setLogActionId(2);
+        log_summary.setLogTypeId(1);
+        log_summary.setDetails(log_summaryDetails);
+        log_summary.setChangedBy(loggedInUser.getId());
+        
+        logsummaryRepo.save(log_summary);
+        
+        user_logs.setUserId(user.getId());
+        user_logs.setLogTypeId(1);
+        user_logs.setLogActionId(2);
         user_logs.setLogDateId(log_date.getId());
         user_logs.setLogSummaryId(log_summary.getId());
         user_logs.setRoleId(user.getRole().getId());
