@@ -257,8 +257,9 @@ public class UserController {
                                 RedirectAttributes redirectAttributes){
         
         User currentUser = repo.findById(loggedInUser.getId());
+        String hashEditedPass = passEncoder.encode(updatedUser.getPassword());
         
-        currentUser.setPassword(updatedUser.getPassword());
+        currentUser.setPassword(hashEditedPass);
         
         try{
             repo.save(currentUser);

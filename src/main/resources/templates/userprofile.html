@@ -19,7 +19,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                 
                     <h4><strong>Username</strong>: <span th:text="${username}"></span></h4>
-                    <a href=""><button>Change Password</button></a><br><br>
+                    <a th:href="@{/profile/password}"><button>Change Password</button></a><br><br>
                 
                 <p>
                     <strong>Last Name</strong>: <span th:text="${lastname}"></span><br>

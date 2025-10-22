@@ -48,12 +48,13 @@ public class PagesController {
     @GetMapping("/dashboard")
     public String index(@AuthenticationPrincipal CustomUserDetails loggedUser, Model model){
 //        String username = loggedUser.getUsername();
-        
-        model.addAttribute("username", loggedUser.getUsername());
-        model.addAttribute("lastname", loggedUser.getLastname());
-        model.addAttribute("firstname", loggedUser.getFirstname());
-        model.addAttribute("suffix", loggedUser.getSuffix());
-        model.addAttribute("role_id", loggedUser.getRoleId());
+        User currentUser = userRepo.findById(loggedUser.getId());
+
+        model.addAttribute("username", currentUser.getUsername());
+        model.addAttribute("lastname", currentUser.getLastname());
+        model.addAttribute("firstname", currentUser.getFirstname());
+        model.addAttribute("suffix", currentUser.getSuffix());
+        model.addAttribute("role_id", currentUser.getRole().getId());
 
         model.addAttribute("title","Dashboard | Project Management System (PEO-GOV)");
         return "dashboard";
