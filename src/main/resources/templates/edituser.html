@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html   xmlns:th="https://www.thymeleaf.org"
+        xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+    <head th:replace="~{fragments :: head}">
+        <!-- <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    </head>
+    <body>
+        <div class="container-fluid text-center">
+            <h2>Edit User Profile</h2>
+            <form th:action="@{'/users/edit/' + ${editUser.id}}" th:object="${editUser}" method="post">
+                <label for="username">Username:</label>
+                <input type="text" th:field="*{username}"><br>
+                <label for="lastname">Last Name:</label>
+                <input type="text" th:field="*{lastname}"><br>
+                <label for="firstname">First Name:</label>
+                <input type="text" th:field="*{firstname}"><br>
+                <label for="middlename">Middle Name:</label>
+                <input type="text" th:field="*{middlename}"><br>
+                <label for="suffix">Suffix:</label>
+                <input type="text" th:field="*{suffix}"><br>
+                <label for="role">Role:</label>
+                <select id="role" th:field="*{role}">
+                    <option value="" disabled><span th:text="${roleName}"></span></option>
+                    <option 
+                        th:each="role : ${roles}"
+                        th:value="${role.id}"
+                        th:text="${role.name}">
+                    </option>
+                </select><br><br>
+
+                <button type="submit">Save</button>
+            </form>
+            <a th:href="@{/users}"><button>Back</button></a>
+            <div>
+                <!-- <a href=""><button>Edit Role</button></a> -->
+            </div>
+        </div>
+    </body>
+</html>

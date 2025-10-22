@@ -32,6 +32,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                         <th>Actions</th>
                         <th>ID</th>
                         <th>Name</th>
+                        <!-- <th>Role</th> -->
                         <!-- <th>First Name</th>
                         <th>Middle Name</th>
                         <th>Last Name</th> -->
@@ -39,23 +40,36 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 </thead>
                 <tbody>
                     <tr th:each="user : ${users}">
-                        <td>
-                            <a th:href="@{/}"><button class="">View</button></a>
-                            <span sec:authorize="hasRole('Admin')">
-                                <a th:href="@{/}"><button class="">Edit</button></a>
-                                <a th:href="@{/}"><button class="button-warning">Remove</button></a>
-                            </span>
-                            
-                        </td>
-                        <td th:text="${user.id}"></td>
-                        <!-- <td th:text="${user.firstname}"></td>
-                        <td th:text="${user.middlename}"></td>
-                        <td th:text="${user.lastname}"></td> -->
-                        <!-- <td th:text="${user.firstname} + ' ' + ${(user.middlename?.substring(0,1) ?: '')} + '. ' + ${user.lastname}"></td> -->
-                        <td th:text="${user.firstname + 
-                                    (user.middlename != null && user.middlename != '' ? ' ' + user.middlename.substring(0,1) + '.' : '') + ' ' + 
-                                    user.lastname}">
-                        </td>
+                        <!-- <form action="" method="post"> -->
+                            <td>
+                                <div class="d-flex">
+                                    <form th:action="@{'/users/view/' + ${user.id}}" method="get">
+                                        <button class="btn btn-secondary" type="submit">View</button>
+                                    </form>
+                                <!-- </span> -->
+                                <!-- <span sec:authorize="hasRole('Admin')"> -->
+                                    <div class="d-flex" sec:authorize="hasRole('Admin')">
+                                        <form th:action="@{'/users/edit/' + ${user.id}}" method="get">
+                                            <button class="btn btn-info" type="submit">Edit</button>
+                                        </form>
+                                        <form action="">
+                                            <a th:href="@{/}"><button class="btn btn-danger" type="submit">Remove</button></a>
+                                        </form>                                          
+                                    </div>
+
+                                </div>
+                                
+                            </td>
+                            <td th:text="${user.id}"></td>
+                            <!-- <td th:text="${user.firstname}"></td>
+                            <td th:text="${user.middlename}"></td>
+                            <td th:text="${user.lastname}"></td> -->
+                            <!-- <td th:text="${user.firstname} + ' ' + ${(user.middlename?.substring(0,1) ?: '')} + '. ' + ${user.lastname}"></td> -->
+                            <td th:text="${user.firstname + 
+                                        (user.middlename != null && user.middlename != '' ? ' ' + user.middlename.substring(0,1) + '.' : '') + ' ' + 
+                                        user.lastname}">
+                            </td>
+                        <!-- </form> -->
                     </tr>
                 </tbody>
             <!-- </div> -->

@@ -232,7 +232,7 @@ public class UserController {
         if(updatedUser.getSuffix() != null){
             fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename() + ", " + updatedUser.getSuffix();
         }
-        String details = "User "+username+" edited their basic user information ("+fullname+")";
+        String details = "User "+loggedInUser.getUsername()+" edited their basic user information. ("+fullname+")";
 //        String details = "Edited User "+
         
         currentUser.setUsername(username);
@@ -317,6 +317,93 @@ public class UserController {
         
     }
     
+    @GetMapping("/users/view/{id}")
+    public String viewUser(@PathVariable("id") Integer id, Model model){
+        
+        User viewUser = repo.findById(id);
+        
+        if(viewUser == null){
+            return "redirect:/users?error=notfound";
+        }
+        
+        model.addAttribute("roleName", viewUser.getRole().getName());
+        model.addAttribute("viewUser", viewUser);
+        return "viewuser";
+        
+    }
+    
+    @GetMapping("/users/edit/{id}")
+    public String editUserForm(@PathVariable("id") Integer id, Model model){
+        
+        User editUser = repo.findById(id);
+        if(editUser == null){
+            return "redirect:/users?error=notfound";
+        }
+//        Roles roles = rolesRepo.findAll();
+        
+        model.addAttribute("id", editUser.getId());
+        model.addAttribute("username", editUser.getUsername());
+        model.addAttribute("lastname", editUser.getLastname());
+        model.addAttribute("firstname", editUser.getFirstname());
+        model.addAttribute("middlename", editUser.getMiddlename());
+        model.addAttribute("suffix", editUser.getSuffix());
+        model.addAttribute("roleName", editUser.getRole().getName());
+        model.addAttribute("roles", rolesRepo.findAll());
+        model.addAttribute("editUser", editUser);
+        return "edituser";
+        
+    }
+    
+    @PostMapping("/users/edit/{id}")
+    public String editUser(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            @ModelAttribute("editUser") User editedUser,
+            RedirectAttributes redirectAttributes){
+        
+        User updatedUser = repo.findById(editedUser.getId());
+        String username = updatedUser.getUsername();
+        String fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename();
+        if(updatedUser.getSuffix() != null){
+            fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename() + ", " + updatedUser.getSuffix();
+        }
+        String details = "User "+loggedInUser.getUsername()+" edited User "+username+"'s basic user information. ("+fullname+")";
+        
+        Roles selectedRole = rolesRepo.findById(editedUser.getRole().getId());
+        updatedUser.setRole(selectedRole);
+        
+        updatedUser.setUsername(editedUser.getUsername());
+        updatedUser.setLastname(editedUser.getLastname());
+        updatedUser.setFirstname(editedUser.getFirstname());
+        updatedUser.setMiddlename(editedUser.getMiddlename());
+        updatedUser.setSuffix(editedUser.getSuffix());
+        
+        LogDate log_date = new LogDate();
+        LogSummary log_summary = new LogSummary();
+        UserLogs user_logs = new UserLogs();
+        
+//        repo.save(updatedUser);
+//        return "redirect:/users";
+        try{
+            repo.save(updatedUser);
+            saveEditCurrentUserLogs(
+                    updatedUser, 
+                    log_date, 
+                    log_summary, 
+                    user_logs, 
+//                    fullname, 
+//                    username, 
+                    details, 
+                    loggedInUser
+            );
+            return "redirect:/users?success";
+        }catch(Exception e){
+            redirectAttributes.addFlashAttribute("error", "An Error Occurred!");
+            return "redirect:/users/edit/{id}?error";
+        }
+        
+    }
+    
     private void saveUser(User user){
         String password = "1234";
         String hashPass = passEncoder.encode(password);
@@ -343,7 +430,7 @@ public class UserController {
         log_summary.setLogDateId(log_date.getId());
         log_summary.setLogActionId(1);
         log_summary.setLogTypeId(1);
-        log_summary.setDetails("Added user "+username+" ("+fullname+")");
+        log_summary.setDetails("User "+userDetails.getUsername()+" added user "+username+" ("+fullname+")");
         log_summary.setChangedBy(userDetails.getId());
         
         logsummaryRepo.save(log_summary);

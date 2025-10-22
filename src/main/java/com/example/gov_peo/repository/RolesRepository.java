@@ -12,5 +12,5 @@ import com.example.gov_peo.model.Roles;
  * @author pgoqm
  */
 public interface RolesRepository extends JpaRepository<Roles, Long>{
-    
+    Roles findById(Integer id);
 }
