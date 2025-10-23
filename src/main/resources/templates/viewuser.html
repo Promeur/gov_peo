@@ -14,13 +14,17 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <div class="container-fluid text-center">
             <h2>User Profile</h2>
             <div class="container w-25 text-start">
-                <a th:href="@{'/users/edit/' + ${viewUser.id}}"><button>Edit Profile</button></a>
+                <div sec:authorize="hasRole('Admin')">
+                    <a th:href="@{'/users/edit/' + ${viewUser.id}}"><button>Edit Profile</button></a>
+                </div>
                 <a th:href="@{/users}"><button>Back</button></a><br><br>
 
                 
-                    <h4><strong>Username</strong>: <span th:text="${viewUser.username}"></span></h4>
-                    <a href=""><button>Change Password</button></a><br><br>
+                <h4><strong>Username</strong>: <span th:text="${viewUser.username}"></span></h4>
                 
+                <div sec:authorize="hasRole('Admin')">
+                    <a href=""><button>Change Password</button></a>
+                </div><br><br>
                 <p>
                     <strong>Last Name</strong>: <span th:text="${viewUser.lastname}"></span><br>
                     <strong>First Name</strong>: <span th:text="${viewUser.firstname}"></span><br>

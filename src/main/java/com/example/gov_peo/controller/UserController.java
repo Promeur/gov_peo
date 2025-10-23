@@ -318,7 +318,11 @@ public class UserController {
     }
     
     @GetMapping("/users/view/{id}")
-    public String viewUser(@PathVariable("id") Integer id, Model model){
+    public String viewUser(@AuthenticationPrincipal CustomUserDetails loggedInUser, @PathVariable("id") Integer id, Model model){
+        
+        if(id == loggedInUser.getId()){
+            return "redirect:/profile";
+        }
         
         User viewUser = repo.findById(id);
         
