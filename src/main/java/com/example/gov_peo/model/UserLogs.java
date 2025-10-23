@@ -20,7 +20,7 @@ public class UserLogs {
     @Column(name = "id")
     private Integer id;
     
-    @Column(name = "user_id")
+    @Column(name = "user_id", nullable = true)
     private Integer user_id;
     
     @Column(name = "log_type_id")

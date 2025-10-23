@@ -60,6 +60,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/users/add").hasRole("Admin")
                 .requestMatchers("/users/edit/**").hasRole("Admin")
+                .requestMatchers("/users/remove/**").hasRole("Admin")
                 .requestMatchers("/login","/css/**","/js/**", "/images/**").permitAll()
                 .anyRequest().authenticated()
             )

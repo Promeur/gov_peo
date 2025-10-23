@@ -470,6 +470,46 @@ public class UserController {
         
     }
     
+    @PostMapping("/users/remove/{id}")
+    public String removeUser(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser, 
+            @PathVariable("id") Long id, 
+            @ModelAttribute("users") User selectedUser, 
+            Model model,
+            RedirectAttributes redirectAttributes){
+        
+        User removedUser = repo.findById(selectedUser.getId());
+        String username = removedUser.getUsername();
+        String userRole = removedUser.getRole().getName();
+        String fullname = removedUser.getLastname() + ", " + removedUser.getFirstname() + " " + removedUser.getMiddlename();
+        if(selectedUser.getSuffix() != null){
+            fullname = removedUser.getLastname() + ", " + removedUser.getFirstname() + " " + removedUser.getMiddlename() + ", " + removedUser.getSuffix();
+        }
+        String details = loggedInUser.getRoleName()+" "+loggedInUser.getUsername()+" removed "+userRole+" "+username+"'s from the system. ("+fullname+")";
+        
+//        removedUser.setId(id);
+
+        LogDate log_date = new LogDate();
+        LogSummary log_summary = new LogSummary();
+        UserLogs user_logs = new UserLogs();
+        
+        if(id == loggedInUser.getId()){
+            return "redirect:/users?youcannotdeleteyourownaccount";
+        }
+        saveRemoveUserLogs(
+            removedUser, 
+            log_date, 
+            log_summary, 
+            user_logs, 
+//            String fullname, 
+//            String username, 
+            details, 
+            loggedInUser);
+        repo.deleteById(id);
+        return "redirect:/users";
+        
+    }
+    
     private void saveUser(User user){
         String password = "1234";
         String hashPass = passEncoder.encode(password);
@@ -552,6 +592,54 @@ public class UserController {
         user_logs.setUserId(user.getId());
         user_logs.setLogTypeId(1);
         user_logs.setLogActionId(2);
+        user_logs.setLogDateId(log_date.getId());
+        user_logs.setLogSummaryId(log_summary.getId());
+        user_logs.setRoleId(user.getRole().getId());
+        user_logs.setUsername(user.getUsername());
+        user_logs.setPassword(user.getPassword());
+        user_logs.setLastname(user.getLastname());
+        user_logs.setFirstname(user.getFirstname());
+        user_logs.setMiddlename(user.getMiddlename());
+        user_logs.setSuffix(user.getSuffix());
+        user_logs.setCreatedAt(user.getCreatedAt());
+        
+        userlogsRepo.save(user_logs);
+        
+
+        // LocalDateTime logDateTimeId = logdateRepo.findByDateTime(logDateTime).getId();
+
+    }
+    
+    private void saveRemoveUserLogs(
+            User user, 
+            LogDate log_date, 
+            LogSummary log_summary, 
+            UserLogs user_logs, 
+//            String fullname, 
+//            String username, 
+            String log_summaryDetails, 
+            @AuthenticationPrincipal CustomUserDetails loggedInUser){
+//        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+        
+        LocalDateTime logDateTime = java.time.LocalDateTime.now();
+
+        log_date.setLogDateTime(logDateTime);
+        log_date.setLogActionId(3);
+        log_date.setLogTypeId(1);
+        
+        logdateRepo.save(log_date);
+        
+        log_summary.setLogDateId(log_date.getId());
+        log_summary.setLogActionId(3);
+        log_summary.setLogTypeId(1);
+        log_summary.setDetails(log_summaryDetails);
+        log_summary.setChangedBy(loggedInUser.getId());
+        
+        logsummaryRepo.save(log_summary);
+        
+        user_logs.setUserId(user.getId());
+        user_logs.setLogTypeId(1);
+        user_logs.setLogActionId(3);
         user_logs.setLogDateId(log_date.getId());
         user_logs.setLogSummaryId(log_summary.getId());
         user_logs.setRoleId(user.getRole().getId());

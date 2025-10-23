@@ -18,13 +18,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <span th:if="${role_id == 4}">Viewer</span>
             </p>  
 
-            <a th:href="@{/profile}"><button>Profile</button></a>
+            <a th:href="@{/profile}"><button class="btn btn-success">Profile</button></a>
             <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
-                <a th:href="@{/users}"><button>View Users</button></a>
+                <a th:href="@{/users}"><button class="btn btn-primary">View Users</button></a>
             </span>
             
             <form th:action="@{/logout}" method="post">
-                <button type="submit">Log Out</button>
+                <button class="btn btn-danger" type="submit">Log Out</button>
             </form>
 
         </div>
