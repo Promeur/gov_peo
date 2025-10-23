@@ -23,7 +23,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <h4><strong>Username</strong>: <span th:text="${viewUser.username}"></span></h4>
                 
                 <div sec:authorize="hasRole('Admin')">
-                    <a href=""><button>Change Password</button></a>
+                    <a th:href="@{'/users/edit/password/' + ${viewUser.id}}"><button>Change Password</button></a>
                 </div><br><br>
                 <p>
                     <strong>Last Name</strong>: <span th:text="${viewUser.lastname}"></span><br>

@@ -232,7 +232,7 @@ public class UserController {
         if(updatedUser.getSuffix() != null){
             fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename() + ", " + updatedUser.getSuffix();
         }
-        String details = "User "+loggedInUser.getUsername()+" edited their basic user information. ("+fullname+")";
+        String details = loggedInUser.getRoleName()+" "+loggedInUser.getUsername()+" edited their basic user information. ("+fullname+")";
 //        String details = "Edited User "+
         
         currentUser.setUsername(username);
@@ -291,7 +291,7 @@ public class UserController {
         if(updatedUser.getSuffix() != null){
             fullname = currentUser.getLastname() + ", " + currentUser.getFirstname() + " " + currentUser.getMiddlename() + ", " + currentUser.getSuffix();
         }
-        String details = "User "+username+" changed their password ("+fullname+")";
+        String details = currentUser.getRole().getName()+" "+username+" changed their password ("+fullname+")";
         
         String hashEditedPass = passEncoder.encode(updatedUser.getPassword());
         
@@ -367,11 +367,12 @@ public class UserController {
         
         User updatedUser = repo.findById(editedUser.getId());
         String username = updatedUser.getUsername();
+        String userRole = updatedUser.getRole().getName();
         String fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename();
         if(updatedUser.getSuffix() != null){
             fullname = updatedUser.getLastname() + ", " + updatedUser.getFirstname() + " " + updatedUser.getMiddlename() + ", " + updatedUser.getSuffix();
         }
-        String details = "User "+loggedInUser.getUsername()+" edited User "+username+"'s basic user information. ("+fullname+")";
+        String details = loggedInUser.getRoleName()+" "+loggedInUser.getUsername()+" edited "+userRole+" "+username+"'s basic user information. ("+fullname+")";
         
         Roles selectedRole = rolesRepo.findById(editedUser.getRole().getId());
         updatedUser.setRole(selectedRole);
@@ -408,6 +409,67 @@ public class UserController {
         
     }
     
+    @GetMapping("/users/edit/password/{id}")
+    public String editUserPasswordForm(@PathVariable("id") Integer id, Model model){
+        
+        User editUser = repo.findById(id);
+        
+        model.addAttribute("user", editUser);
+        
+        model.addAttribute("title", "Change Password");
+        return "edituserpassword";
+        
+    }
+    
+    @PostMapping("/users/edit/password/{id}")
+    public String editUserPassword(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser, 
+            @PathVariable("id") Integer id,
+            @ModelAttribute("user") User editedUser,
+//            LogDate log_date, 
+//            LogSummary log_summary, 
+//            UserLogs user_logs,
+            RedirectAttributes redirectAttributes){
+        
+        User currentEditedUser = repo.findById(id);
+        
+//        User updatedUser = repo.findById(editedUser.getId());
+        String username = currentEditedUser.getUsername();
+        String userRole = currentEditedUser.getRole().getName();
+        String fullname = currentEditedUser.getLastname() + ", " + currentEditedUser.getFirstname() + " " + currentEditedUser.getMiddlename();
+        if(currentEditedUser.getSuffix() != null){
+            fullname = currentEditedUser.getLastname() + ", " + currentEditedUser.getFirstname() + " " + currentEditedUser.getMiddlename() + ", " + currentEditedUser.getSuffix();
+        }
+        String details = loggedInUser.getRoleName()+" "+loggedInUser.getUsername()+" changed "+userRole+" "+username+"'s password. ("+fullname+")";
+        
+        String hashEditedPass = passEncoder.encode(editedUser.getPassword());
+        
+        currentEditedUser.setPassword(hashEditedPass);
+        
+        LogDate log_date = new LogDate();
+        LogSummary log_summary = new LogSummary();
+        UserLogs user_logs = new UserLogs();
+        
+        try{
+            repo.save(currentEditedUser);
+            saveEditCurrentUserLogs(
+                currentEditedUser, 
+                log_date, 
+                log_summary, 
+                user_logs, 
+//            String fullname, 
+//            String username, 
+                details, 
+                loggedInUser
+            );
+            return "redirect:/users/view/{id}?passwordchangesuccess";
+        }catch(Exception e){
+            redirectAttributes.addFlashAttribute("error", "Invalid Password");
+            return "redirect:/users/edit/password/{id}?error";
+        }
+        
+    }
+    
     private void saveUser(User user){
         String password = "1234";
         String hashPass = passEncoder.encode(password);
@@ -434,7 +496,7 @@ public class UserController {
         log_summary.setLogDateId(log_date.getId());
         log_summary.setLogActionId(1);
         log_summary.setLogTypeId(1);
-        log_summary.setDetails("User "+userDetails.getUsername()+" added user "+username+" ("+fullname+")");
+        log_summary.setDetails(userDetails.getRoleName()+" "+userDetails.getUsername()+" added user "+username+" ("+fullname+")");
         log_summary.setChangedBy(userDetails.getId());
         
         logsummaryRepo.save(log_summary);
