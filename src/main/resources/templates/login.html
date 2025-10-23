@@ -9,23 +9,28 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 <!--    <title>Login</title>-->
 </head>
 <body>
-    <div class="container text-center">
+    <div class="container-fluid text-center">
         <h2>Please log in</h2>
         <form th:action="@{/login}" method="post">
-            <div>
-                <label>Username:</label>
-                <input type="text" name="username"/>
+            <div class="d-flex w-100 justify-content-center">
+                <div>
+                    <label class="mt-1 mb-1">Username:</label><br>
+                    <label class="mt-2">Password:</label>
+                </div>
+                <div>
+                    <input type="text" name="username"/><br>
+                    <input class="mt-2" type="password" name="password"/>
+                </div>
             </div>
-            <div>
-                <label>Password:</label>
-                <input type="password" name="password"/>
-            </div>
-            <div>
+            
+            <div class="mt-2">
                 <button type="submit">Login</button>
             </div>
             <p th:if="${param.error}">Invalid username or password.</p>
             <p th:if="${param.logout}">You have been logged out.</p>
         </form>
     </div>
+    
+    
 </body>
 </html>

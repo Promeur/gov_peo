@@ -51,8 +51,9 @@ public class User {
     @Column(name = "password")
     private String password;
     
-    @Column(name = "role_id")
-    private Integer role_id;
+    @ManyToOne
+    @JoinColumn(name = "role_id")
+    private Roles role;
     
     @Column(name = "created_at")
     private LocalDateTime created_at;
@@ -81,8 +82,8 @@ public class User {
     public String getPassword(){ return password; }
     public void setPassword(String password) { this.password = password; }
     
-    public Integer getRoleId() { return role_id; }
-    public void setRoleId(Integer role_id) { this.role_id = role_id; }
+    public Roles getRole() { return role; }
+    public void setRole(Roles role) { this.role = role; }
     
     public LocalDateTime getCreatedAt() { return created_at; }
     public void setCreatedAt(LocalDateTime created_at) { this.created_at = created_at; }

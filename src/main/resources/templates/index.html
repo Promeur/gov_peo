@@ -6,9 +6,9 @@
   <!-- <link rel="stylesheet" href="css"> -->
 </head>
 <body>
-  
-  <h1 class="text-3xl font-bold underline text-clifford">Welcome to Gov PEO</h1>
-  <p><a th:href="@{/users}">View Users</a></p>
+  <h1>Welcome to Gov PEO</h1>
+  <a href=""><button>Profile</button></a>
+  <a th:href="@{/users}"><button>View Users</button></a>
   <form th:action="@{/logout}" method="post">
     <button type="submit">Log Out</button>
   </form>

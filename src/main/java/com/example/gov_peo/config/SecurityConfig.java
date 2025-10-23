@@ -12,7 +12,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
+
+//import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+//import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
+//import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
+//import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -51,22 +58,54 @@ public class SecurityConfig {
 //            .httpBasic(basic -> basic.disable()); // Disable HTTP Basic
                 
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/users/add").hasRole("Admin")
+                .requestMatchers("/users/edit/**").hasRole("Admin")
+                .requestMatchers("/users/remove/**").hasRole("Admin")
                 .requestMatchers("/login","/css/**","/js/**", "/images/**").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
-                .defaultSuccessUrl("/",true)
+                .defaultSuccessUrl("/dashboard",true)
                 .failureUrl("/login?error=true")
                 .permitAll()
             )
             .logout(logout -> logout
 //                .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
                 .logoutSuccessUrl("/login?logout")
-                .permitAll()
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+//                .permitAll()
+            )
+            .exceptionHandling(ex -> ex
+                .accessDeniedHandler(accessDeniedHandler())
+            )
+            .sessionManagement(session -> session
+                .maximumSessions(1)
+                .expiredUrl("/login?expired")
             );
+        
+//        http.formLogin(form -> form
+//            .loginPage("/login")
+//            .successHandler((request, response, authentication) ->{
+//                response.sendRedirect("/dashboard");
+//            })
+//        )
+//        .exceptionHandling(ex -> ex
+//            .accessDeniedHandler((request, response, accessDeniedException) -> {
+//                response.sendRedirect("/dashboard");
+//            })
+//        );
+//        
         return http.build();
+    }
+    
+    @Bean
+    public AccessDeniedHandler accessDeniedHandler(){
+        return (request, response, accessDeniedException) -> {
+            response.sendRedirect("/users");
+        };
     }
     
 }

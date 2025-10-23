@@ -3,7 +3,8 @@
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
 -->
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <head th:replace="~{fragments :: head}">
         <!-- <title>TODO supply a title</title>
         <meta charset="UTF-8">
@@ -21,7 +22,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <input type="hidden" th:field="*{middlename}">
                 <input type="hidden" th:field="*{lastname}">
                 <input type="hidden" th:field="*{suffix}">
-                <input type="hidden" th:field="*{roleId}">
+                <input type="hidden" th:field="*{role}">
 
                 <input type="text" th:field="*{username}" placeholder="username_peo">
                 <button type="submit">Enter</button>
