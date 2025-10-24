@@ -10,22 +10,28 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <body>
         <div class="container-fluid text-center">
 
-            <h1>Welcome, <span th:text="${firstname}"></span> <span th:text="${lastname}"></span>!</h1>
+            <h1 class="text-4xl font-bold text-center p-4 pb-0">Welcome, <span th:text="${firstname}"></span> <span th:text="${lastname}"></span>!</h1>
             <p>Role: 
-                <span th:if="${role_id == 1}">Admin</span>
-                <span th:if="${role_id == 2}">Contractor</span>
-                <span th:if="${role_id == 3}">Engineer</span>
-                <span th:if="${role_id == 4}">Viewer</span>
+                <span th:if="${role_id == 1}" class="text-red-600 font-semibold">Admin</span>
+                <span th:if="${role_id == 2}" class="text-violet-600 font-semibold">Contractor</span>
+                <span th:if="${role_id == 3}" class="text-yellow-600 font-semibold">Engineer</span>
+                <span th:if="${role_id == 4}" class="text-blue-600 font-semibold">Viewer</span>
             </p>  
 
-            <a th:href="@{/profile}"><button class="btn btn-success">Profile</button></a>
-            <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
-                <a th:href="@{/users}"><button class="btn btn-primary">View Users</button></a>
-            </span>
             
-            <form th:action="@{/logout}" method="post">
-                <button class="btn btn-danger" type="submit">Log Out</button>
-            </form>
+            <div class="flex justify-center" >
+                <a th:href="@{/profile}"><button class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 m-1 rounded cursor-pointer">Profile</button></a>
+                <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
+                    <a th:href="@{/users}"><button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 m-1 rounded cursor-pointer">View Users</button></a>
+                </span>
+                
+                <form th:action="@{/logout}" method="post">
+                    <button class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-2 m-1 rounded cursor-pointer" type="submit">Log Out</button>
+                </form>
+            </div>
+        
+            
+            
 
         </div>
        

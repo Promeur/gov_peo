@@ -5,7 +5,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 -->
 <html xmlns:th="http://www.thymeleaf.org"
         xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-    <head th:replace="~{fragments :: head}"></head>
+    <head th:replace="~{fragments :: head}">
+    
+    </head>
 <!--    <head>
         <title>PEO Users</title>
         <meta charset="UTF-8">
@@ -20,84 +22,76 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         
         <!-- <div>TODO write content</div> -->
 
-            <h2>Users</h2>
+            <h2 class="text-4xl font-bold text-left p-4 px-0 ">Users</h2>
             <div sec:authorize="hasRole('Admin')">
             <!-- <a th:if="${#authentication != null and #authentication.principal.roleName == 'Admin'}" th:href="@{/users/add}"><button>Add User</button></a> -->
-                <a th:href="@{/users/add}"><button class="btn btn-success">Add User</button></a>
+                <a th:href="@{/users/add}"><button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded cursor-pointer">Add User</button></a>
             </div>
-            <a th:href="@{/dashboard}"><button class="btn btn-secondary">Back</button></a>
-            <table id="userTablePeo" class="table table-striped table-hover align-left width-100" >
-                <thead>
-                    <tr>
-                        <th>Actions</th>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <!-- <th>Role</th> -->
-                        <!-- <th>First Name</th>
-                        <th>Middle Name</th>
-                        <th>Last Name</th> -->
-                    </tr> 
-                </thead>
-                <tbody>
-                    <tr th:each="user : ${users}">
-                        <!-- <form action="" method="post"> -->
-                            <td>
-                                <div class="d-flex">
-                                    <form th:action="@{'/users/view/' + ${user.id}}" method="get">
-                                        <button class="btn btn-info" type="submit">View</button>
-                                    </form>
-                                <!-- </span> -->
-                                <!-- <span sec:authorize="hasRole('Admin')"> -->
-                                    <div class="d-flex" sec:authorize="hasRole('Admin')">
-                                        <form th:action="@{'/users/edit/' + ${user.id}}" method="get">
-                                            <button class="btn btn-warning" type="submit">Edit</button>
+            <a th:href="@{/dashboard}"><button class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded cursor-pointer">Back</button></a>
+            <div class="bootstrap-scope">
+                <table id="userTablePeo" class="" >
+                    <thead>
+                        <tr>
+                            <th>Actions</th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <!-- <th>Role</th> -->
+                            <!-- <th>First Name</th>
+                            <th>Middle Name</th>
+                            <th>Last Name</th> -->
+                        </tr> 
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <!-- <form action="" method="post"> -->
+                                <td>
+                                    <div class="flex">
+                                        <form th:action="@{'/users/view/' + ${user.id}}" method="get">
+                                            <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 m-1 rounded cursor-pointer" type="submit">View</button>
                                         </form>
-                                        <form 
-                                            th:action="@{'/users/remove/' + ${user.id}}" 
-                                            onsubmit="return confirm('Are You Sure You Want To Delete User?');"
-                                            method="post"
-                                            >
-                                            <button class="btn btn-danger" type="submit">Remove</button>
-                                        </form>                                          
-                                    </div>
+                                    <!-- </span> -->
+                                    <!-- <span sec:authorize="hasRole('Admin')"> -->
+                                        <div class="flex" sec:authorize="hasRole('Admin')">
+                                            <form th:action="@{'/users/edit/' + ${user.id}}" method="get">
+                                                <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 m-1 rounded cursor-pointer" type="submit">Edit</button>
+                                            </form>
+                                            <form 
+                                                th:action="@{'/users/remove/' + ${user.id}}" 
+                                                onsubmit="return confirm('Are You Sure You Want To Delete User?');"
+                                                method="post"
+                                                >
+                                                <button class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 m-1 rounded cursor-pointer" type="submit">Remove</button>
+                                            </form>                                          
+                                        </div>
 
-                                </div>
-                                
-                            </td>
-                            <td th:text="${user.id}"></td>
-                            <!-- <td th:text="${user.firstname}"></td>
-                            <td th:text="${user.middlename}"></td>
-                            <td th:text="${user.lastname}"></td> -->
-                            <!-- <td th:text="${user.firstname} + ' ' + ${(user.middlename?.substring(0,1) ?: '')} + '. ' + ${user.lastname}"></td> -->
-                            <td th:text="${user.firstname + 
-                                        (user.middlename != null && user.middlename != '' ? ' ' + user.middlename.substring(0,1) + '.' : '') + ' ' + 
-                                        user.lastname}">
-                            </td>
-                        <!-- </form> -->
-                    </tr>
-                </tbody>
-            <!-- </div> -->
-            </table>
+                                    </div>
+                                    
+                                </td>
+                                <td th:text="${user.id}"></td>
+                                <!-- <td th:text="${user.firstname}"></td>
+                                <td th:text="${user.middlename}"></td>
+                                <td th:text="${user.lastname}"></td> -->
+                                <!-- <td th:text="${user.firstname} + ' ' + ${(user.middlename?.substring(0,1) ?: '')} + '. ' + ${user.lastname}"></td> -->
+                                <td th:text="${user.firstname + 
+                                            (user.middlename != null && user.middlename != '' ? ' ' + user.middlename.substring(0,1) + '.' : '') + ' ' + 
+                                            user.lastname}">
+                                </td>
+                            <!-- </form> -->
+                        </tr>
+                    </tbody>
+                <!-- </div> -->
+                </table>
         <!-- </table> -->
+            </div>
         </div>
 
         <script>
-            $(document).ready(function(){
-                $('#userTablePeo').DataTable(
-//                    {
-//                        ajax: {
-//                            url:'/api/users',
-//                            dataSrc:''
-//                        },
-//                        columns: [
-//                            {data:'id', title:'ID'},
-//                            {data:'firstname', title:'First Name'},
-//                            {data:'middlename', title:'Middle Name'},
-//                            {data:'lastname', title:'Last Name'}
-//                        ]
-//                    }
-                );
-            });
+            // $(document).ready(function(){
+            //     $('#userTablePeo').DataTable(
+
+            //     );
+            // });
+            new DataTable('#userTablePeo');
         </script>
 
     </body>

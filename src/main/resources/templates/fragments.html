@@ -26,6 +26,15 @@
 
         <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
 
+        
+
+        <!-- <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjZ9UQq0n26B+z5b1XyD"
+        crossorigin="anonymous"> -->
+
+        <link rel="stylesheet" th:href="@{/css/output.css}">
         <!-- <script src="https://cdn.tailwindcss.com/3.4.16"></script>
         <script>
             tailwind.config = {
@@ -38,18 +47,13 @@
                 },
             }
         </script> -->
-
-        <!-- <link 
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
-        rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjZ9UQq0n26B+z5b1XyD"
-        crossorigin="anonymous"> -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-        <!-- DataTables for Bootstrap 5 -->
         <link 
             rel="stylesheet" 
-            href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css">
+            href="https://cdn.datatables.net/2.3.4/css/dataTables.tailwindcss.css">
+        <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+        <!-- DataTables for Bootstrap 5 -->
+        
 
         <!-- jQuery (must load before DataTables JS) -->
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -58,8 +62,8 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
         <!-- DataTables JS -->
-        <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-        <script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
+        <script src="https://cdn.datatables.net/2.3.4/js/dataTables.js"></script>
+        <script src="https://cdn.datatables.net/2.3.4/js/dataTables.tailwindcss.js"></script>
         <title th:text="${title}"></title>
         <link rel="icon" type="image/png" th:href="@{/favicon.png}">
         <meta charset="UTF-8">
