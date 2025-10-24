@@ -81,33 +81,33 @@ public class UserController {
     
     
     //list users
-    @GetMapping("/users")
-    public String listUsers(Model model, Authentication authentication){
-        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
-        
-        switch(userDetails.getRoleId()){
-            case 2:
-                return "redirect:/dashboard";
-            case 3:
-                return "redirect:/dashboard";
+//    @GetMapping("/users")
+//    public String listUsers(Model model, Authentication authentication){
+//        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+//        
+//        switch(userDetails.getRoleId()){
+//            case 2:
+//                return "redirect:/dashboard";
+//            case 3:
+//                return "redirect:/dashboard";
+////                break;
+//            default:
 //                break;
-            default:
-                break;
-        }
-
-        // if(userDetails.getRoleId() != 1 || userDetails.getRoleId() != 4){
-        //     return "redirect:/dashboard";
-        // }else if(userDetails.getRoleId() != 4){
-        //     return "redirect:/dashboard";
-        // }
-        
-        model.addAttribute("users", repo.findAll());
-        model.addAttribute("roles", rolesRepo.findAll());
-        model.addAttribute("title", "Users List | Project Management System");
-        
-        System.out.println("🟢 /users endpoint called");
-        return "users";
-    }
+//        }
+//
+//        // if(userDetails.getRoleId() != 1 || userDetails.getRoleId() != 4){
+//        //     return "redirect:/dashboard";
+//        // }else if(userDetails.getRoleId() != 4){
+//        //     return "redirect:/dashboard";
+//        // }
+//        
+//        model.addAttribute("users", repo.findAll());
+//        model.addAttribute("roles", rolesRepo.findAll());
+//        model.addAttribute("title", "Users List | Project Management System");
+//        
+//        System.out.println("🟢 /users endpoint called");
+//        return "users";
+//    }
     
     //show add user form
     @GetMapping("/users/add")

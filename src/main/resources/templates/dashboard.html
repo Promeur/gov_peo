@@ -22,6 +22,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
             <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
                 <a th:href="@{/users}"><button class="btn btn-primary">View Users</button></a>
             </span>
+            <span sec:authorize="hasRole('Admin') or hasRole('Engineer')">
+                <a th:href="@{/projects}"><button class="btn btn-warning">View Projects</button></a>
+            </span>
             
             <form th:action="@{/logout}" method="post">
                 <button class="btn btn-danger" type="submit">Log Out</button>

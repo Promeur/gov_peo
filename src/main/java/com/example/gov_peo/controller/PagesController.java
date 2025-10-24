@@ -19,6 +19,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import com.example.gov_peo.model.User;
 import com.example.gov_peo.repository.UserRepository;
 
+import com.example.gov_peo.model.Roles;
+import com.example.gov_peo.repository.RolesRepository;
+
+import com.example.gov_peo.model.Projects;
+import com.example.gov_peo.repository.ProjectsRepository;
+
 import com.example.gov_peo.config.CustomUserDetails;
 /**
  *
@@ -29,6 +35,12 @@ public class PagesController {
     
     @Autowired
     private UserRepository userRepo;
+    
+    @Autowired
+    private RolesRepository rolesRepo;
+    
+    @Autowired
+    private ProjectsRepository projectsRepo;
     
     @GetMapping("/")
     public String home() {
@@ -59,6 +71,34 @@ public class PagesController {
         model.addAttribute("title","Dashboard | Project Management System (PEO-GOV)");
         return "dashboard";
     }
+    
+    @GetMapping("/users")
+    public String listUsers(Model model, Authentication authentication){
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+        
+        switch(userDetails.getRoleId()){
+            case 2:
+                return "redirect:/dashboard";
+            case 3:
+                return "redirect:/dashboard";
+//                break;
+            default:
+                break;
+        }
+
+        // if(userDetails.getRoleId() != 1 || userDetails.getRoleId() != 4){
+        //     return "redirect:/dashboard";
+        // }else if(userDetails.getRoleId() != 4){
+        //     return "redirect:/dashboard";
+        // }
+        
+        model.addAttribute("users", userRepo.findAll());
+        model.addAttribute("roles", rolesRepo.findAll());
+        model.addAttribute("title", "Users List | Project Management System");
+        
+        System.out.println("🟢 /users endpoint called");
+        return "users";
+    }
 
     @GetMapping("/profile")
     public String profile(@AuthenticationPrincipal CustomUserDetails loggedUserProfile, Model model){
@@ -77,6 +117,24 @@ public class PagesController {
         
         model.addAttribute("title", name+" | Project Management System");
         return "userprofile";
+        
+    }
+    
+    @GetMapping("/projects")
+    public String projects(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
+        
+        switch(loggedInUser.getRoleId()){
+            case 2:
+                return "redirect:/dashboard?unauthorizedaccess";
+            case 4:
+                return "redirect:/dashboard?unauthorizedaccess";
+            default:
+                break;
+        }
+        
+        model.addAttribute("projects", projectsRepo.findAll());
+        model.addAttribute("title", "Projects | Project Management System");
+        return "projects";
         
     }
     
