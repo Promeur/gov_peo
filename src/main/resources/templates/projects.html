@@ -40,10 +40,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                         <!-- <form action="" method="post"> -->
                             <td>
                                 <div class="d-flex">
-                                    <!-- <form th:action="@{'/users/view/' + ${user.id}}" method="get">
+                                    <form th:action="@{'/projects/' + ${project.id}}" method="get">
                                         <button class="btn btn-info" type="submit">View</button>
-                                    </form> -->
-                                    <button class="btn btn-info" type="submit">View</button>
+                                    </form>
+                                    <!-- <button class="btn btn-info" type="submit">View</button> -->
                                 <!-- </span> -->
                                 <!-- <span sec:authorize="hasRole('Admin')"> -->
                                     <div class="d-flex" sec:authorize="hasRole('Admin')">
@@ -69,7 +69,30 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                             <td th:text="${user.middlename}"></td>
                             <td th:text="${user.lastname}"></td> -->
                             <!-- <td th:text="${user.firstname} + ' ' + ${(user.middlename?.substring(0,1) ?: '')} + '. ' + ${user.lastname}"></td> -->
-                            <td th:text="${project.status}"></td>
+                            <td>
+                                <strong>
+                                    <span 
+                                        th:if="${project.status} == 'Pending'" 
+                                        class="text-uppercase text-warning" 
+                                        th:text="${project.status}">
+                                    </span>
+                                    <span 
+                                        th:if="${project.status} == 'Ongoing'" 
+                                        class="text-uppercase text-primary" 
+                                        th:text="${project.status}">
+                                    </span>
+                                    <span 
+                                        th:if="${project.status} == 'Completed'" 
+                                        class="text-uppercase text-success" 
+                                        th:text="${project.status}">
+                                    </span>
+                                    <span 
+                                        th:if="${project.status} == 'Cancelled'" 
+                                        class="text-uppercase text-danger" 
+                                        th:text="${project.status}">
+                                    </span>
+                                </strong>
+                            </td>
                             <td th:text="${project.startDate}"></td>
                             <td th:text="${project.endDate}"></td>                            
                         <!-- </form> -->

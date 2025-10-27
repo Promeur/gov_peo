@@ -44,8 +44,11 @@ public class Projects {
     @Column(name = "contractor_id")
     private Integer contractor_id;
     
-    @Column(name = "created_by")
-    private Integer created_by;
+//    @Column(name = "created_by")
+//    private Integer created_by;
+    @ManyToOne
+    @JoinColumn(name = "created_by")
+    private User created_by;
     
     @Column(name = "created_at")
     private LocalDateTime created_at;
@@ -75,8 +78,11 @@ public class Projects {
     public Integer getContractorId(){return contractor_id;}
     public void setContractorId(Integer contractor_id){this.contractor_id=contractor_id;}
     
-    public Integer getCreatedBy(){return created_by;}
-    public void setCreatedBy(Integer created_by){this.created_by=created_by;}
+//    public Integer getCreatedBy(){return created_by;}
+//    public void setCreatedBy(Integer created_by){this.created_by=created_by;}
+    
+    public User getCreatedBy(){return created_by;}
+    public void setCreatedBy(User created_by){this.created_by=created_by;}
     
     public LocalDateTime getCreatedAt(){return created_at;}
     public void setCreatedAt(LocalDateTime created_at){this.created_at=created_at;}

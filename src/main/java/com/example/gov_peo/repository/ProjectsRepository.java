@@ -12,5 +12,5 @@ import com.example.gov_peo.model.Projects;
  * @author pgoqm
  */
 public interface ProjectsRepository extends JpaRepository<Projects, Long>{
-    
+    Projects findById(Integer id);
 }

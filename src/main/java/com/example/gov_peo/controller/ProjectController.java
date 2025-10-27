@@ -64,14 +64,24 @@ public class ProjectController {
     @Autowired
     private UserLogsRepository userlogsRepo;
     
-//    @GetMapping("/projects/{id}")
-//    public String viewProjects(
-//            @AuthenticationPrincipal CustomUserDetails loggedInUser,
-//            @PathVariable("id") Integer id,
-//            Model model){
-//        
-//        Projects project = 
-//        
-//    }
+    @GetMapping("/projects/{id}")
+    public String viewProjects(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            Model model){
+        
+        Projects project = projectRepo.findById(id);
+        User created_by = userRepo.findById(project.getCreatedBy().getId());
+        
+        if(project == null){
+            return "redirect:/projects?projectnotfound";
+        }
+        
+        model.addAttribute("createdByRole", created_by.getRole().getName());
+        model.addAttribute("createdBy", created_by);
+        model.addAttribute("viewProject", project);
+        return "viewproject";
+        
+    }
     
 }
