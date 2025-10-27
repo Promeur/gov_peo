@@ -25,6 +25,9 @@ import com.example.gov_peo.config.CustomUserDetails;
 import com.example.gov_peo.model.User;
 import com.example.gov_peo.repository.UserRepository;
 
+import com.example.gov_peo.model.Contractors;
+import com.example.gov_peo.repository.ContractorsRepository;
+
 import com.example.gov_peo.model.Roles;
 import com.example.gov_peo.repository.RolesRepository;
 
@@ -51,6 +54,9 @@ public class UserController {
     
     @Autowired
     private UserRepository repo;
+    
+    @Autowired
+    private ContractorsRepository contractorRepo;
     
     @Autowired
     private RolesRepository rolesRepo;
@@ -325,9 +331,15 @@ public class UserController {
         }
         
         User viewUser = repo.findById(id);
+//        Contractors contractorInfo = contractorRepo.findByUser_Id(id);
         
         if(viewUser == null){
             return "redirect:/users?error=notfound";
+        }
+        
+        if(contractorRepo.findByUser_Id(id) != null){
+//            Contractors contractorInfo = contractorRepo.findByUser_Id(id);
+            model.addAttribute("contractor", contractorRepo.findByUser_Id(id));
         }
         
         model.addAttribute("roleName", viewUser.getRole().getName());

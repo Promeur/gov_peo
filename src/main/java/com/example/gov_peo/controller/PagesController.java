@@ -92,8 +92,11 @@ public class PagesController {
         //     return "redirect:/dashboard";
         // }
         
+        
+        
+        
         model.addAttribute("users", userRepo.findAll());
-        model.addAttribute("roles", rolesRepo.findAll());
+//        model.addAttribute("roles", userRepo.getRole().getName());
         model.addAttribute("title", "Users List | Project Management System");
         
         System.out.println("🟢 /users endpoint called");
