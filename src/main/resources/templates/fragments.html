@@ -21,4 +21,27 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
+    <header th:fragment="header" class="container-fluid py-2 row text-center bg-light">
+        <div class="col text-start">
+            <a th:href="@{/profile}" class="text-decoration-none">
+                <span th:text="${firstname}"></span> 
+                <span th:text="${lastname}"></span>
+                <span th:if="${suffix != ''}" th:text="', ' + ${suffix}"></span>
+                | 
+                <span th:if="${role_id == 1}">Admin</span>
+                <span th:if="${role_id == 2}">Contractor</span>
+                <span th:if="${role_id == 3}">Engineer</span>
+                <span th:if="${role_id == 4}">Viewer</span>
+            </a>
+        </div>
+        <div class="col text-center px-0">
+            <h4>Project Management System</h4>
+        </div>
+        <div class="col text-end px-0">
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-danger" type="submit">Log Out</button>
+            </form>
+        </div>
+        
+    </header>
     

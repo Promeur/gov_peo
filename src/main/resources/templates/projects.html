@@ -13,14 +13,27 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
+        <header th:replace="~{fragments :: header}"></header>
         <div>
+            <div class="container-fluid text-center">
+                <a th:href="@{/dashboard}"><button class="btn btn-secondary">Dashboard</button></a>
+                <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
+                    <a th:href="@{/users}"><button class="btn btn-primary">Users</button></a>
+                </span>
+                <span sec:authorize="hasRole('Admin') or hasRole('Engineer') or hasRole('Viewer')">
+                    <a th:href="@{/projects}"><button class="btn btn-warning">Projects</button></a>
+                </span>
+                <span>
+                    <a th:href="@{/contractors}"><button class="btn btn-info">Contractors</button></a>
+                </span>
+            </div>
             <h2>Projects</h2>
             <div sec:authorize="hasAnyRole('Admin', 'Engineer')">
             <!-- <a th:if="${#authentication != null and #authentication.principal.roleName == 'Admin'}" th:href="@{/users/add}"><button>Add User</button></a> -->
                 <!-- <a th:href="@{/users/add}"><button class="btn btn-success">Add User</button></a> -->
                  <a href=""><button class="btn btn-success">Add New Project</button></a>
             </div>
-            <a th:href="@{/dashboard}"><button class="btn btn-secondary">Back</button></a>
+            <!-- <a th:href="@{/dashboard}"><button class="btn btn-secondary">Back</button></a> -->
             <table id="projectsTablePeo" class="table table-striped table-hover align-left width-100" >
                 <thead>
                     <tr>

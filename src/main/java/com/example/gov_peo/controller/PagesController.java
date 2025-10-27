@@ -25,6 +25,9 @@ import com.example.gov_peo.repository.RolesRepository;
 import com.example.gov_peo.model.Projects;
 import com.example.gov_peo.repository.ProjectsRepository;
 
+import com.example.gov_peo.model.Contractors;
+import com.example.gov_peo.repository.ContractorsRepository;
+
 import com.example.gov_peo.config.CustomUserDetails;
 /**
  *
@@ -41,6 +44,9 @@ public class PagesController {
     
     @Autowired
     private ProjectsRepository projectsRepo;
+    
+    @Autowired
+    private ContractorsRepository contractorRepo;
     
     @GetMapping("/")
     public String home() {
@@ -123,14 +129,22 @@ public class PagesController {
         
     }
     
+    @GetMapping("/contractors")
+    public String contractors(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
+        
+        model.addAttribute("contractors", contractorRepo.findAll());
+        return "contractors";
+        
+    }
+    
     @GetMapping("/projects")
     public String projects(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
         
         switch(loggedInUser.getRoleId()){
             case 2:
                 return "redirect:/dashboard?unauthorizedaccess";
-            case 4:
-                return "redirect:/dashboard?unauthorizedaccess";
+//            case 4:
+//                return "redirect:/dashboard?unauthorizedaccess";
             default:
                 break;
         }
