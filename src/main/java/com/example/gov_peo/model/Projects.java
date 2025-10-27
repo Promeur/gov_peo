@@ -41,8 +41,9 @@ public class Projects {
     @Column(name = "status")
     private String status;
     
-    @Column(name = "contractor_id")
-    private Integer contractor_id;
+    @ManyToOne
+    @JoinColumn(name = "contractor_id")
+    private Contractors contractor;
     
 //    @Column(name = "created_by")
 //    private Integer created_by;
@@ -75,8 +76,8 @@ public class Projects {
     public String getStatus(){return status;}
     public void setStatus(String status){this.status=status;}
     
-    public Integer getContractorId(){return contractor_id;}
-    public void setContractorId(Integer contractor_id){this.contractor_id=contractor_id;}
+    public Contractors getContractor(){return contractor;}
+    public void setContractor(Contractors contractor){this.contractor=contractor;}
     
 //    public Integer getCreatedBy(){return created_by;}
 //    public void setCreatedBy(Integer created_by){this.created_by=created_by;}

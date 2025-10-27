@@ -27,6 +27,9 @@ import com.example.gov_peo.repository.UserRepository;
 import com.example.gov_peo.model.Projects;
 import com.example.gov_peo.repository.ProjectsRepository;
 
+import com.example.gov_peo.model.Contractors;
+import com.example.gov_peo.repository.ContractorsRepository;
+
 import com.example.gov_peo.model.Roles;
 import com.example.gov_peo.repository.RolesRepository;
 
@@ -53,6 +56,9 @@ public class ProjectController {
     private ProjectsRepository projectRepo;
     
     @Autowired
+    private ContractorsRepository contractorRepo;
+    
+    @Autowired
     private RolesRepository rolesRepo;
     
     @Autowired
@@ -72,11 +78,13 @@ public class ProjectController {
         
         Projects project = projectRepo.findById(id);
         User created_by = userRepo.findById(project.getCreatedBy().getId());
+        Contractors contractors = contractorRepo.findById(project.getContractor().getId());
         
         if(project == null){
             return "redirect:/projects?projectnotfound";
         }
         
+        model.addAttribute("contractor", contractors);
         model.addAttribute("createdByRole", created_by.getRole().getName());
         model.addAttribute("createdBy", created_by);
         model.addAttribute("viewProject", project);
