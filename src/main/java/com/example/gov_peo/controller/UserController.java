@@ -191,6 +191,8 @@ public class UserController {
         model.addAttribute("firstname", currentUser.getFirstname());
         model.addAttribute("middlename", currentUser.getMiddlename());
         model.addAttribute("suffix", currentUser.getSuffix());
+        
+        model.addAttribute("role_id", currentUser.getRole().getId());
 //        model.addAttribute("role_name", loggedInUser.getRoleName());
         
         model.addAttribute("user", currentUser);
@@ -251,6 +253,7 @@ public class UserController {
         User currentUser = repo.findById(loggedInUser.getId());
         
         model.addAttribute("user", currentUser);
+        
         
         model.addAttribute("title", "Change Password");
         

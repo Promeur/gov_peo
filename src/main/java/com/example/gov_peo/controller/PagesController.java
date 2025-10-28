@@ -105,6 +105,14 @@ public class PagesController {
 //        model.addAttribute("roles", userRepo.getRole().getName());
         model.addAttribute("title", "Users List | Project Management System");
         
+        User currentUser = userRepo.findById(userDetails.getId());
+        
+        model.addAttribute("username", currentUser.getUsername());
+        model.addAttribute("lastname", currentUser.getLastname());
+        model.addAttribute("firstname", currentUser.getFirstname());
+        model.addAttribute("suffix", currentUser.getSuffix());
+        model.addAttribute("role_id", currentUser.getRole().getId());
+        
         System.out.println("🟢 /users endpoint called");
         return "users";
     }
@@ -124,6 +132,7 @@ public class PagesController {
         model.addAttribute("suffix", currentUser.getSuffix());
         model.addAttribute("role_name", currentUser.getRole().getName());
         
+        model.addAttribute("role_id", currentUser.getRole().getId());
         model.addAttribute("title", name+" | Project Management System");
         return "userprofile";
         
@@ -133,6 +142,13 @@ public class PagesController {
     public String contractors(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
         
         model.addAttribute("contractors", contractorRepo.findAll());
+        
+        model.addAttribute("username", loggedInUser.getUsername());
+        model.addAttribute("lastname", loggedInUser.getLastname());
+        model.addAttribute("firstname", loggedInUser.getFirstname());
+        model.addAttribute("suffix", loggedInUser.getSuffix());
+        model.addAttribute("role_id", loggedInUser.getRoleId());
+        
         return "contractors";
         
     }
@@ -151,6 +167,13 @@ public class PagesController {
         
         model.addAttribute("projects", projectsRepo.findAll());
         model.addAttribute("title", "Projects | Project Management System");
+        
+        model.addAttribute("username", loggedInUser.getUsername());
+        model.addAttribute("lastname", loggedInUser.getLastname());
+        model.addAttribute("firstname", loggedInUser.getFirstname());
+        model.addAttribute("suffix", loggedInUser.getSuffix());
+        model.addAttribute("role_id", loggedInUser.getRoleId());
+        
         return "projects";
         
     }

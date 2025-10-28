@@ -20,6 +20,12 @@
         <link rel="icon" type="image/png" th:href="@{/favicon.png}">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            /* Use the border-box box model globally */
+            *, *::before, *::after {
+                box-sizing: border-box;
+            }
+        </style>
     </head>
     <header th:fragment="header" class="container-fluid py-2 row text-center bg-light">
         <div class="col text-start">
