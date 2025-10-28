@@ -36,8 +36,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 
                 <div th:if="${roleName} == 'Contractor'">
                     <h4>Contractor/s</h4>
-                    <ul>
-                        <li th:if="${contractor != null}" th:text="${contractor.contractorName}"></li>
+                    <ul th:if="${contractor != null}">
+                        <li th:each="contractors : ${contractor}"  th:text="${contractors.contractorName}"></li>
                         
                     </ul>
                     <div sec:authorize="hasRole('Admin') or hasRole('Contractor') or hasRole('Engineer')" th:if="${roleName} == 'Contractor' or ${roleName} == 'Admin' or ${roleName} == 'Engineer'">

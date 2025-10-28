@@ -313,9 +313,9 @@ public class UserController {
             return "redirect:/users?error=notfound";
         }
         
-        if(contractorRepo.findByUser_Id(id) != null){
+        if(contractorRepo.findAllByUser_Id(id) != null){
 //            Contractors contractorInfo = contractorRepo.findByUser_Id(id);
-            model.addAttribute("contractor", contractorRepo.findByUser_Id(id));
+            model.addAttribute("contractor", contractorRepo.findAllByUser_Id(id));
         }
         
         model.addAttribute("roleName", viewUser.getRole().getName());

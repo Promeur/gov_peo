@@ -18,6 +18,8 @@ import java.time.LocalDateTime;
 
 import com.example.gov_peo.config.CustomUserDetails;
 
+import com.example.gov_peo.service.LogsService;
+
 import com.example.gov_peo.model.User;
 import com.example.gov_peo.repository.UserRepository;
 
@@ -36,6 +38,7 @@ import com.example.gov_peo.repository.LogSummaryRepository;
 import com.example.gov_peo.model.UserLogs;
 import com.example.gov_peo.repository.UserLogsRepository;
 
+
 import java.util.List;
 
 /**
@@ -47,6 +50,9 @@ public class ContractorController {
     
     @Autowired
     private ContractorsRepository contractorRepo;
+    
+    @Autowired
+    private LogsService logsService;
     
     @GetMapping("/contractors/add")
     public String showAddContractorsForm(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
@@ -64,7 +70,14 @@ public class ContractorController {
             LogSummary log_summary,
             Model model){
         
+        String contractorName = contractor.getContractorName();
+        String details = loggedInUser.getRoleName() + " " + loggedInUser.getUsername() + " added Contractor " + contractorName + ".";
+        
+        contractor.setCreatedAt(java.time.LocalDateTime.now());
+        
         contractorRepo.save(contractor);
+        
+        logsService.saveContractorLogs(loggedInUser,contractor,details);
         return "redirect:/contractors";
         
     }
