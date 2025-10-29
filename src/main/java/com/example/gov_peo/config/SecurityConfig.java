@@ -62,7 +62,7 @@ public class SecurityConfig {
                 .requestMatchers("/users/edit/**").hasRole("Admin")
                 .requestMatchers("/users/remove/**").hasRole("Admin")
                 .requestMatchers("/users/view/**").hasAnyRole("Admin", "Viewer")
-//                .requestMatchers("/projects/**").hasAnyRole("Admin", "Engineer")
+                .requestMatchers("/projects/{id}/add/**","/projects/{id}/edit/**").hasAnyRole("Admin", "Engineer")
                 .requestMatchers("/contractors/add").hasAnyRole("Admin", "Engineer")
                 .requestMatchers("/login","/css/**","/js/**", "/images/**").permitAll()
                 .anyRequest().authenticated()

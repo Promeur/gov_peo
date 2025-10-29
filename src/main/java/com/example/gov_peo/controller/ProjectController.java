@@ -190,4 +190,36 @@ public class ProjectController {
         
     }
     
+    @GetMapping("/projects/{id}/edit/status")
+    public String editStatusForm(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            Model model){
+        
+        Projects project = projectRepo.findById(id);
+        
+        if(project == null){
+            return "redirect:/projects?notfound";
+        }
+        
+        model.addAttribute("project", project);
+        return "editprojstatus";
+        
+    }
+    
+    @PostMapping("/projects/{id}/edit/status")
+    public String editStatus(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            @ModelAttribute("project") Projects project,
+            Model model){
+        
+        Projects updatedProject = projectRepo.findById(id);
+        updatedProject.setStatus(project.getStatus());
+        
+        projectRepo.save(updatedProject);
+        return "redirect:/projects/{id}";
+        
+    }
+    
 }

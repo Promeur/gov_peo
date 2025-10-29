@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html
+    xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+    <head th:replace="~{fragments :: head}">
+        <!-- <title>TODO supply a title</title> -->
+        <!-- <meta charset="UTF-8"> -->
+        <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    </head>
+    <body>
+        <header th:replace="~{fragments :: header}"></header>
+        <div class="container-fluid text-center">
+            <h2>Edit Project Status</h2>
+            <form th:action="@{'/projects/' + ${project.id} + '/edit/status'}" method="post">
+                <label for="status">Edit Status</label>
+                <div class="mb-3">
+                    <select type="text" id="status" th:field="${project.status}" required class="form-control w-25 mx-auto d-block text-center"><br>
+                        <option value="Pending" th:selected="${project.status} == 'Pending'">Pending</option>
+                        <option value="Ongoing" th:selected="${project.status} == 'Ongoing'">Ongoing</option>
+                        <option value="Completed" th:selected="${project.status} == 'Completed'">Completed</option>
+                        <option value="Cancelled" th:selected="${project.status} == 'Cancelled'">Cancelled</option>
+                    </select>
+                </div>
+
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    </body>
+</html>

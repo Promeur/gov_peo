@@ -42,6 +42,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                         <th>Status</th>
                         <th>Start Date</th>
                         <th>End Date</th>
+                        <th>Contractor</th>
                         <!-- <th>Role</th> -->
                         <!-- <th>First Name</th>
                         <th>Middle Name</th>
@@ -59,10 +60,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                     <!-- <button class="btn btn-info" type="submit">View</button> -->
                                 <!-- </span> -->
                                 <!-- <span sec:authorize="hasRole('Admin')"> -->
-                                    <div class="d-flex" sec:authorize="hasRole('Admin')">
+                                    <!-- <div class="d-flex" sec:authorize="hasRole('Admin')"> -->
                                         <a th:if="${project.contractorId == null}" th:href="@{'/projects/' + ${project.id} + '/add/contractor'}"><button  class="btn btn-success">Add Contractor</button></a>
-                                        <button th:if="${project.startDate == null}" class="btn btn-primary">Add Start Date</button>
-                                        <button th:if="${project.endDate == null}" class="btn btn-primary">Add End Date</button>
+                                        <!-- <button th:if="${project.startDate == null}" class="btn btn-primary">Add Start Date</button> -->
+                                        <!-- <button th:if="${project.endDate == null}" class="btn btn-primary">Add End Date</button> -->
                                         <!-- <button th:if="${project.location == null}" class="btn btn-primary">Add Location</button> -->
                                         <!-- <form th:action="@{'/users/edit/' + ${user.id}}" method="get">
                                             <button class="btn btn-warning" type="submit">Edit</button>
@@ -76,7 +77,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                             <button class="btn btn-danger" type="submit">Remove</button>
                                         </form>                                           -->
                                         <button class="btn btn-danger" type="submit">Remove</button>
-                                    </div>
+                                    <!-- </div> -->
 
                                 </div>
                                 
@@ -110,8 +111,21 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                     </span>
                                 </strong>
                             </td>
-                            <td th:text="${project.startDate}"></td>
-                            <td th:text="${project.endDate}"></td>                            
+                            <td >
+                                <span th:text="${project.startDate}"></span>
+                                <div class="d-flex" sec:authorize="hasRole('Admin')">
+                                    <button th:if="${project.startDate == null}" class="btn btn-secondary">Add Start Date</button>
+                                </div>
+                            </td>
+                            <td>
+                                <span th:text="${project.endDate}"></span>
+                                <div class="d-flex" sec:authorize="hasRole('Admin')">
+                                    <button th:if="${project.endDate == null}" class="btn btn-secondary">Add End Date</button>
+                                </div>
+                            </td>  
+                            <td>
+                                <span th:if="${project.contractorId != null}" th:text="${project.contractor.contractorName}"></span>
+                            </td>                          
                         <!-- </form> -->
                     </tr>
                 </tbody>

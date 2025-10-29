@@ -49,7 +49,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                     th:text="${viewProject.status}">
                                 </span>
                             </strong><br>
-                            <button>Change Status</button>
+                            <a th:href="@{'/projects/' + ${viewProject.id} + '/edit/status'}"><button>Change Status</button></a>
                             <br><br>
                             
                             
