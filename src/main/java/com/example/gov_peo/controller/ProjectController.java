@@ -77,16 +77,16 @@ public class ProjectController {
             Model model){
         
         Projects project = projectRepo.findById(id);
-        User created_by = userRepo.findById(project.getCreatedBy().getId());
-        Contractors contractors = contractorRepo.findById(project.getContractor().getId());
+//        User created_by = userRepo.findById(project.getCreatedBy().getId());
+//        Contractors contractors = contractorRepo.findById(project.getContractor().getId());
         
         if(project == null){
             return "redirect:/projects?projectnotfound";
         }
         
-        model.addAttribute("contractor", contractors);
-        model.addAttribute("createdByRole", created_by.getRole().getName());
-        model.addAttribute("createdBy", created_by);
+//        model.addAttribute("contractor", contractors);
+//        model.addAttribute("createdByRole", created_by.getRole().getName());
+//        model.addAttribute("createdBy", created_by);
         model.addAttribute("viewProject", project);
         return "viewproject";
         
