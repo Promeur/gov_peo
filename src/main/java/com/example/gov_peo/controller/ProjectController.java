@@ -19,6 +19,8 @@ import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import java.util.List;
+
 import com.example.gov_peo.config.CustomUserDetails;
 
 import com.example.gov_peo.model.User;
@@ -77,18 +79,114 @@ public class ProjectController {
             Model model){
         
         Projects project = projectRepo.findById(id);
-//        User created_by = userRepo.findById(project.getCreatedBy().getId());
-//        Contractors contractors = contractorRepo.findById(project.getContractor().getId());
+        User created_by = userRepo.findById(project.getCreatedBy());
+        Contractors contractors = contractorRepo.findById(project.getContractorId());
         
         if(project == null){
             return "redirect:/projects?projectnotfound";
         }
         
-//        model.addAttribute("contractor", contractors);
-//        model.addAttribute("createdByRole", created_by.getRole().getName());
-//        model.addAttribute("createdBy", created_by);
+        model.addAttribute("contractor", contractors);
+        model.addAttribute("createdByRole", created_by.getRole().getName());
+        model.addAttribute("createdBy", created_by);
         model.addAttribute("viewProject", project);
         return "viewproject";
+        
+    }
+    
+    @GetMapping("/projects/add")
+    public String addProjectForm(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
+        
+        Projects project = new Projects();
+        
+        model.addAttribute("projects", project);
+        return "addproject";
+        
+    }
+    
+    @PostMapping("/projects/add")
+    public String addProject(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @ModelAttribute("projects") Projects project,
+            Model model){
+        
+        project.setCreatedBy(loggedInUser.getId());
+        project.setCreatedAt(java.time.LocalDateTime.now());
+        
+        projectRepo.save(project);
+        return "redirect:/projects";
+        
+    }
+    
+    @GetMapping("/projects/{id}/edit")
+    public String editProjectForm(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            Model model){
+        
+        Projects project = projectRepo.findById(id);
+        List<Contractors> contractor = contractorRepo.findAll();
+        
+        if(project == null){
+            return "redirect:/projects?notfound";
+        }
+        
+        model.addAttribute("contractor", contractor);
+        model.addAttribute("project", project);
+        return "editproject";
+        
+    }
+    
+    @PostMapping("/projects/{id}/edit")
+    public String editProject(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            @ModelAttribute("project") Projects project,
+            Model model){
+        
+        Projects updatedProject = projectRepo.findById(id);
+        updatedProject.setProjectName(project.getProjectName());
+        updatedProject.setDescription(project.getDescription());
+        updatedProject.setContractorId(project.getContractorId());
+        
+        projectRepo.save(updatedProject);
+        return "redirect:/projects/{id}";
+        
+    }
+    
+    @GetMapping("/projects/{id}/add/contractor")
+    public String addContractorForm(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            Model model){
+        
+        Projects project = projectRepo.findById(id);
+        List<Contractors> contractor = contractorRepo.findAll();
+        
+        if(project == null){
+            return "redirect:/projects?notfound";
+        }
+        
+        model.addAttribute("contractor", contractor);
+        model.addAttribute("project", project);
+        return "assigncontractor";
+        
+    }
+    
+    @PostMapping("/projects/{id}/add/contractor")
+    public String addContractor(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @PathVariable("id") Integer id,
+            @ModelAttribute("project") Projects project,
+            Model model){
+        
+        Projects updatedProject = projectRepo.findById(id);
+//        updatedProject.setProjectName(project.getProjectName());
+//        updatedProject.setDescription(project.getDescription());
+        updatedProject.setContractorId(project.getContractorId());
+        
+        projectRepo.save(updatedProject);
+        return "redirect:/projects/{id}";
         
     }
     

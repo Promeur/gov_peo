@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html
+    xmlns:th="https://www.thymeleaf.org"
+    xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+    <head th:replace="~{fragments :: head}">
+        <!-- <title>TODO supply a title</title> -->
+        <!-- <meta charset="UTF-8"> -->
+        <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    </head>
+    <body>
+        <header th:replace="~{fragments :: header}"></header>
+        <div class="container-fluid text-center">
+            <h2>Assign Contractor</h2>
+            <form th:action="@{'/projects/' + ${project.id} + '/add/contractor'}" method="post">
+                <label for="contractorId">Edit Contractor</label>
+                <div class="mb-3">
+                    <select type="text" id="contractorId" th:field="${project.contractorId}" required class="form-control w-25 mx-auto d-block text-center"><br>
+                        <option th:each="contractors : ${contractor}" th:value="*{contractors.id}" th:text="*{contractors.contractorName}"></option>
+                    </select>
+                </div>
+
+                <button type="submit">Assign Contractor</button>
+            </form>
+        </div>
+    </body>
+</html>

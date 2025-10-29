@@ -14,10 +14,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <body>
         <div class="container-fluid text-center">
             <h2>Add Project</h2>
-            <form th:action="@{/projects/add}" th:object="${project}" method="post">
+            <form th:action="@{/projects/add}" th:object="${projects}" method="post">
                 <label for="projectName">Project Name:</label>    
                 <div class="mb-3">
-                    <br><input type="text" id="projectName" th:field="${project.projectName}" required class="form-control w-50 mx-auto d-block text-center"><br>
+                    <br><input type="text" id="projectName" th:field="${projects.projectName}" required class="form-control w-50 mx-auto d-block text-center"><br>
                 </div>
 
                 <button type="submit">Add Project</button>

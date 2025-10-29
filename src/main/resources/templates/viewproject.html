@@ -12,6 +12,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
+        <header th:replace="~{fragments :: header}"></header>
         <div class="container-fluid text-center">
             <h2 th:text="${viewProject.projectName}"></h2>
 
@@ -19,11 +20,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
             <div class="text-start mx-5">
                 <div class="mx-5">
                     <a th:href="@{/projects}"><button>Back</button></a>
+                    <a th:href="@{'/projects/' + ${viewProject.id} + '/edit'}"><button class="btn btn-warning" type="submit">Edit</button></a>
                     <div>
 
                         <p>
                             <strong>Description: </strong><br>
                             <span th:text="${viewProject.description}"></span><br>
+                            <strong>Location: </strong><span th:text="${viewProject.location}"></span><br><br>
                             <strong>Status: 
                                 <span 
                                     th:if="${viewProject.status} == 'Pending'" 
@@ -45,12 +48,34 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                     class="text-uppercase text-danger" 
                                     th:text="${viewProject.status}">
                                 </span>
-                            </strong>
+                            </strong><br>
+                            <button>Change Status</button>
+                            <br><br>
+                            
+                            
+                            <strong>Start Date: </strong>
+                            <!-- <span 
+                                 
+                                th:text="${viewProject.startDate}">
+                            </span> -->
+                            <button th:if="${viewProject.startDate == null}">Set Start Date</button>
+                            <span 
+                                th:if="${viewProject.startDate != null}" 
+                                th:text="${viewProject.startDate}">
+                            </span><br><button th:if="${viewProject.startDate != null}">Edit Start Date</button><br>
+                            <strong>End Date: </strong>
+                            <button th:if="${viewProject.endDate == null}" >Set End Date</button>
+                            <span 
+                                th:if="${viewProject.startDate != null}" 
+                                th:text="${viewProject.endDate}">
+                            </span><br><button th:if="${viewProject.startDate != null}" >Edit End Date</button><br><br>
                             <br>
-                            <strong>Location: </strong><span th:text="${viewProject.location}"></span><br>
-                            <strong>Start Date: </strong><span th:text="${viewProject.startDate}"></span><br>
-                            <strong>End Date: </strong><span th:text="${viewProject.endDate}"></span><br>
+
                             <strong>Contractor: </strong><u><span th:if="${contractor != null}" th:text="${contractor.contractorName}"></span></u><br>
+                            <div sec:authorize="hasRole('Admin')">
+                                <button th:if="${viewProject.contractorId == null}" class="btn btn-success">Add Contractor</button>
+                            </div>
+                            <br>
                             <strong>Created By: </strong>
                             <span th:text="${createdByRole}"></span>
                             <span th:if="${createdBy != null}">

@@ -31,7 +31,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
             <div sec:authorize="hasAnyRole('Admin', 'Engineer')">
             <!-- <a th:if="${#authentication != null and #authentication.principal.roleName == 'Admin'}" th:href="@{/users/add}"><button>Add User</button></a> -->
                 <!-- <a th:href="@{/users/add}"><button class="btn btn-success">Add User</button></a> -->
-                 <a href=""><button class="btn btn-success">Add New Project</button></a>
+                 <a th:href="@{/projects/add}"><button class="btn btn-success">Add New Project</button></a>
             </div>
             <!-- <a th:href="@{/dashboard}"><button class="btn btn-secondary">Back</button></a> -->
             <table id="projectsTablePeo" class="table table-striped table-hover align-left width-100" >
@@ -60,10 +60,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                 <!-- </span> -->
                                 <!-- <span sec:authorize="hasRole('Admin')"> -->
                                     <div class="d-flex" sec:authorize="hasRole('Admin')">
+                                        <a th:if="${project.contractorId == null}" th:href="@{'/projects/' + ${project.id} + '/add/contractor'}"><button  class="btn btn-success">Add Contractor</button></a>
+                                        <button th:if="${project.startDate == null}" class="btn btn-primary">Add Start Date</button>
+                                        <button th:if="${project.endDate == null}" class="btn btn-primary">Add End Date</button>
+                                        <!-- <button th:if="${project.location == null}" class="btn btn-primary">Add Location</button> -->
                                         <!-- <form th:action="@{'/users/edit/' + ${user.id}}" method="get">
                                             <button class="btn btn-warning" type="submit">Edit</button>
                                         </form> -->
-                                        <button class="btn btn-warning" type="submit">Edit</button>
+                                        <a th:href="@{'/projects/' + ${project.id} + '/edit'}"><button class="btn btn-warning" type="submit">Edit</button></a>
                                         <!-- <form 
                                             th:action="@{'/users/remove/' + ${user.id}}" 
                                             onsubmit="return confirm('Are You Sure You Want To Delete User?');"
