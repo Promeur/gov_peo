@@ -12,18 +12,136 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
-        <div class="container-fluid text-center">
+    <nav th:replace="~{fragments :: nav}"></nav>
+        <!-- <div class="container-fluid text-center">
             <h2>Add Project</h2>
             <form th:action="@{/projects/add}" th:object="${projects}" method="post">
                 <label for="projectName">Project Name:</label>    
                 <div class="mb-3">
-                    <br><input type="text" id="projectName" th:field="${projects.projectName}" required class="form-control w-50 mx-auto d-block text-center"><br>
+                    <input type="text" id="projectName" th:field="${projects.projectName}" required class="form-control w-50 mx-auto d-block text-center"><br>
                 </div>
+                <label for="description">Description:</label>    
+                <div class="mb-3">
+                    <textarea id="description" th:field="${projects.description}" class="form-control w-50 mx-auto d-block text-center"></textarea><br>    
+                </div>
+                <label for="status">Status:</label>
+                <div class="mb-3">
+                    <select type="text" id="status" th:field="${projects.status}" required class="form-control w-50 mx-auto d-block text-center">
+                        <option value="" disabled selected>Select Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                        <br>
+                </div>
+                
+                <label for="location">Location:</label>
+                <div class="mb-3">
+                    <input type="text" id="location" th:field="${projects.location}" required class="form-control w-50 mx-auto d-block text-center"><br>
+                </div>
+                <label for="contractor">Contractor:</label>
+                <div class="mb-3">
+                    
+                    <select id="contractor" th:field="${projects.contractorId}" required class="form-select w-50 mx-auto d-block text-center">
+                        <option value="" disabled selected>Select Contractor</option>
+                        <option th:each="contractors : ${contractor}" th:value="${contractors.id}" th:text="${contractors.contractorName}"></option>
+                    </select>
+                    <br>
+                </div>
+                <div class="d-flex justify-content-center">
+                    
+                    <div class="mb-3">
+                        <label for="startDate">Start Date:</label>
+                        <input type="date" id="startDate" th:field="${projects.startDate}" required class="form-control w-100 d-block text-center"><br>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="endDate">End Date:</label>
+                        <input type="date" id="endDate" th:field="${projects.endDate}" required class="form-control w-100 d-block text-center"><br>
+                    </div>
+                </div>
+                
 
                 <button type="submit">Add Project</button>
                 
             </form>
             <a th:href="@{/projects}"><button>Back</button></a>
+        </div> -->
+        <div class="container mt-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Add Project</h4>
+                </div>
+
+                <div class="card-body">
+                    <form th:action="@{/projects/add}" th:object="${projects}" method="post" class="needs-validation" novalidate>
+
+                        <!-- Project Name, Status, Start, End Date -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-3">
+                                <label for="projectName" class="form-label fw-semibold">Project Name</label>
+                                <input type="text" id="projectName" th:field="${projects.projectName}" class="form-control" placeholder="Enter project name" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="status" class="form-label fw-semibold">Status</label>
+                                <select id="status" th:field="${projects.status}" class="form-select" required>
+                                    <option value="" disabled selected>Select Status</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Ongoing">Ongoing</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="startDate" class="form-label fw-semibold">Start Date</label>
+                                <input type="date" id="startDate" th:field="${projects.startDate}" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="endDate" class="form-label fw-semibold">End Date</label>
+                                <input type="date" id="endDate" th:field="${projects.endDate}" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-semibold">Description</label>
+                            <textarea id="description" th:field="${projects.description}" class="form-control" rows="3" placeholder="Enter project description"></textarea>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label for="location" class="form-label fw-semibold">Location</label>
+                            <input type="text" id="location" th:field="${projects.location}" class="form-control" placeholder="Enter location" required>
+                        </div>
+
+                        <!-- Contractor -->
+                        <div class="mb-4">
+                            <label for="contractor" class="form-label fw-semibold">Contractor</label>
+                            <select id="contractor" th:field="${projects.contractorId}" class="form-select" required>
+                                <option value="" disabled selected>Select Contractor</option>
+                                <option th:each="contractors : ${contractor}" 
+                                        th:value="${contractors.id}" 
+                                        th:text="${contractors.contractorName}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-center gap-3">
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="bi bi-plus-circle me-1"></i> Add Project
+                            </button>
+                            <a th:href="@{/projects}" class="btn btn-secondary px-4">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </body>
 </html>

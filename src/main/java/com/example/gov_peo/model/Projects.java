@@ -5,6 +5,7 @@
 package com.example.gov_peo.model;
 
 import jakarta.persistence.*;
+import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -32,11 +33,15 @@ public class Projects {
     @Column(name = "location")
     private String location;
     
-    @Column(name = "start_date")
-    private LocalDate start_date;
     
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @Column(name = "start_date")
+    private LocalDate startDate;
+    
+    
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @Column(name = "end_date")
-    private LocalDate end_date;
+    private LocalDate endDate;
     
     @Column(name = "status")
     private String status;
@@ -73,11 +78,11 @@ public class Projects {
     public String getLocation(){return location;}
     public void setLocation(String location){this.location=location;}
     
-    public LocalDate getStartDate(){return start_date;}
-    public void setStartDate(LocalDate start_date){this.start_date=start_date;}
+    public LocalDate getStartDate(){return startDate;}
+    public void setStartDate(LocalDate startDate){this.startDate=startDate;}
     
-    public LocalDate getEndDate(){return end_date;}
-    public void setEndDate(LocalDate end_date){this.end_date=end_date;}
+    public LocalDate getEndDate(){return endDate;}
+    public void setEndDate(LocalDate endDate){this.endDate=endDate;}
     
     public String getStatus(){return status;}
     public void setStatus(String status){this.status=status;}

@@ -12,86 +12,78 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
-        <header th:replace="~{fragments :: header}"></header>
-        <div class="container-fluid text-center">
-            <h2 th:text="${viewProject.projectName}"></h2>
-
-            
-            <div class="text-start mx-5">
-                <div class="mx-5">
-                    <a th:href="@{/projects}"><button>Back</button></a>
-                    <a th:href="@{'/projects/' + ${viewProject.id} + '/edit'}"><button class="btn btn-warning" type="submit">Edit</button></a>
+        <nav th:replace="~{fragments :: nav}"></nav>
+        
+        <div class="container my-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0" th:text="${viewProject.projectName}"></h4>
                     <div>
+                        <a th:href="@{/projects}" class="btn btn-light btn-sm me-2">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <span sec:authorize="hasAnyRole('Admin','Engineer')">
+                            <a th:href="@{'/projects/' + ${viewProject.id} + '/edit'}" class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </a>
+                        </span>
+                    </div>
+                </div>
 
-                        <p>
-                            <strong>Description: </strong><br>
-                            <span th:text="${viewProject.description}"></span><br>
-                            <strong>Location: </strong><span th:text="${viewProject.location}"></span><br><br>
-                            <strong>Status: 
-                                <span 
-                                    th:if="${viewProject.status} == 'Pending'" 
-                                    class="text-uppercase text-warning" 
-                                    th:text="${viewProject.status}">
-                                </span>
-                                <span 
-                                    th:if="${viewProject.status} == 'Ongoing'" 
-                                    class="text-uppercase text-primary" 
-                                    th:text="${viewProject.status}">
-                                </span>
-                                <span 
-                                    th:if="${viewProject.status} == 'Completed'" 
-                                    class="text-uppercase text-success" 
-                                    th:text="${viewProject.status}">
-                                </span>
-                                <span 
-                                    th:if="${viewProject.status} == 'Cancelled'" 
-                                    class="text-uppercase text-danger" 
-                                    th:text="${viewProject.status}">
-                                </span>
-                            </strong><br>
-                            <a th:href="@{'/projects/' + ${viewProject.id} + '/edit/status'}"><button>Change Status</button></a>
-                            <br><br>
-                            
-                            
-                            <strong>Start Date: </strong>
-                            <!-- <span 
-                                 
-                                th:text="${viewProject.startDate}">
-                            </span> -->
-                            <button th:if="${viewProject.startDate == null}">Set Start Date</button>
-                            <span 
-                                th:if="${viewProject.startDate != null}" 
-                                th:text="${viewProject.startDate}">
-                            </span><br><button th:if="${viewProject.startDate != null}">Edit Start Date</button><br>
-                            <strong>End Date: </strong>
-                            <button th:if="${viewProject.endDate == null}" >Set End Date</button>
-                            <span 
-                                th:if="${viewProject.startDate != null}" 
-                                th:text="${viewProject.endDate}">
-                            </span><br><button th:if="${viewProject.startDate != null}" >Edit End Date</button><br><br>
-                            <br>
-
-                            <strong>Contractor: </strong><u><span th:if="${contractor != null}" th:text="${contractor.contractorName}"></span></u><br>
-                            <div sec:authorize="hasRole('Admin')">
-                                <button th:if="${viewProject.contractorId == null}" class="btn btn-success">Add Contractor</button>
-                            </div>
-                            <br>
-                            <strong>Created By: </strong>
-                            <span th:text="${createdByRole}"></span>
-                            <span th:if="${createdBy != null}">
-                                <i>
-                                    <span th:text="${createdBy.firstname}"></span>
-                                    <span th:text="${createdBy.middlename != null && createdBy.middlename != '' ? ' ' + createdBy.middlename.substring(0,1) + '.' : ''}"></span> 
-                                    <span th:text="${createdBy.lastname}"></span>
-                                    <span th:if="${createdBy.suffix} != ''" th:text="', ' + ${createdBy.suffix}"></span>
-                                </i> 
-                            </span>
+                <div class="card-body px-5 py-4">
+                    <div class="mb-4">
+                        <h6 class="text-secondary text-uppercase">Project Details</h6>
+                        <hr class="mt-1 mb-3">
+                        
+                        <p class="mb-2"><strong>Description:</strong><br>
+                            <span th:text="${viewProject.description}"></span>
                         </p>
 
+                        <p class="mb-2"><strong>Location:</strong> 
+                            <span th:text="${viewProject.location}"></span>
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Status:</strong>
+                            <span th:if="${viewProject.status} == 'Pending'" class="badge bg-warning text-dark text-uppercase" th:text="${viewProject.status}"></span>
+                            <span th:if="${viewProject.status} == 'Ongoing'" class="badge bg-primary text-uppercase" th:text="${viewProject.status}"></span>
+                            <span th:if="${viewProject.status} == 'Completed'" class="badge bg-success text-uppercase" th:text="${viewProject.status}"></span>
+                            <span th:if="${viewProject.status} == 'Cancelled'" class="badge bg-danger text-uppercase" th:text="${viewProject.status}"></span>
+                        </p>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>Start Date:</strong></p>
+                            <p th:if="${viewProject.startDate != null}" th:text="${viewProject.startDate}" class="text-muted"></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1"><strong>End Date:</strong></p>
+                            <p th:if="${viewProject.endDate != null}" th:text="${viewProject.endDate}" class="text-muted"></p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="mb-1"><strong>Contractor:</strong></p>
+                        <p>
+                            <u><span th:if="${contractor != null}" th:text="${contractor.contractorName}"></span></u>
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="mb-1"><strong>Created By:</strong></p>
+                        <p class="fst-italic">
+                            <span th:text="${createdByRole}"></span>
+                            <span th:if="${createdBy != null}">
+                                <span th:text="${createdBy.firstname}"></span>
+                                <span th:text="${createdBy.middlename != null && createdBy.middlename != '' ? ' ' + createdBy.middlename.substring(0,1) + '.' : ''}"></span>
+                                <span th:text="${createdBy.lastname}"></span>
+                                <span th:if="${createdBy.suffix} != ''" th:text="', ' + ${createdBy.suffix}"></span>
+                            </span>
+                        </p>
                     </div>
                 </div>
             </div>
-
         </div>
     </body>
 </html>

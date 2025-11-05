@@ -11,7 +11,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
-        <div class="container-fluid text-center">
+        <nav th:replace="~{fragments :: nav}"></nav>
+        <!-- <div class="container-fluid text-center">
+            
             <h2>User Profile</h2>
             <div class="container w-25 text-start">
                 <div sec:authorize="hasRole('Admin')">
@@ -45,6 +47,71 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     </div>
                 </div>
 
+            </div>
+        </div> -->
+        <div class="container my-5">
+            <div class="card shadow-sm border-0 mx-auto" style="max-width: 700px;">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">User Profile</h4>
+                </div>
+
+                <div class="card-body px-5 py-4 text-start">
+
+                    <!-- Top Actions -->
+                    <div class="d-flex justify-content-between mb-4">
+                        <a th:href="@{/users}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+
+                        <div sec:authorize="hasRole('Admin')" class="d-flex gap-2">
+                            <a th:href="@{'/users/edit/' + ${viewUser.id}}" class="btn btn-warning text-white">
+                                <i class="bi bi-pencil-square"></i> Edit Profile
+                            </a>
+                            <a th:href="@{'/users/edit/password/' + ${viewUser.id}}" class="btn btn-outline-primary">
+                                <i class="bi bi-key"></i> Change Password
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- User Info -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span th:text="${viewUser.username}"></span>
+                        </h5>
+
+                        <div class="ps-3">
+                            <p class="mb-2"><strong>Last Name:</strong> <span th:text="${viewUser.lastname}"></span></p>
+                            <p class="mb-2"><strong>First Name:</strong> <span th:text="${viewUser.firstname}"></span></p>
+                            <p class="mb-2"><strong>Middle Name:</strong> <span th:text="${viewUser.middlename}"></span></p>
+                            <p class="mb-2"><strong>Suffix:</strong> <span th:text="${viewUser.suffix}"></span></p>
+                            <p class="mb-0"><strong>Role:</strong> 
+                                <span class="badge bg-info text-dark text-uppercase" th:text="${roleName}"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Contractor Section -->
+                    <div th:if="${roleName} == 'Contractor'" class="border-top pt-3">
+                        <h5 class="fw-bold text-secondary mb-3">
+                            <i class="bi bi-building"></i> Contractor/s
+                        </h5>
+
+                        <ul th:if="${contractor != null}" class="list-group mb-3">
+                            <li th:each="contractors : ${contractor}" 
+                                th:text="${contractors.contractorName}" 
+                                class="list-group-item"></li>
+                        </ul>
+
+                        <div sec:authorize="hasAnyRole('Admin','Contractor','Engineer')" 
+                            th:if="${roleName} == 'Contractor' or ${roleName} == 'Admin' or ${roleName} == 'Engineer'">
+                            <a href="#" class="btn btn-success">
+                                <i class="bi bi-person-plus"></i> Assign Contractor/s
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
     </body>

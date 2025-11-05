@@ -11,8 +11,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head> -->
     <body>
-        <header th:replace="~{fragments :: header}"></header>
-        <div class="container-fluid text-center">
+        <nav th:replace="~{fragments :: nav}"></nav>
+        <!-- <div class="container-fluid text-center">
             <a th:href="@{/dashboard}"><button class="btn btn-secondary">Dashboard</button></a>
                 <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
                     <a th:href="@{/users}"><button class="btn btn-primary">Users</button></a>
@@ -23,8 +23,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <span>
                     <a th:href="@{/contractors}"><button class="btn btn-info">Contractors</button></a>
                 </span>
-        </div>
-        <div class="container-fluid text-center">
+        </div> -->
+        <!-- <div class="container-fluid text-center">
             <h2>Your Profile</h2>
             <div class="container w-25 text-start">
                 <a th:href="@{/profile/edit}"><button>Edit Profile</button></a>
@@ -42,6 +42,60 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <strong>Role</strong>: <span th:text="${role_name}"></span>
                 </p>
             </div>
+        </div> -->
+        <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                <h3 class="text-center mb-4">Your Profile</h3>
+
+                <div class="d-flex justify-content-center gap-2 mb-4">
+                    <a th:href="@{/profile/edit}" class="btn btn-primary btn-sm px-4">
+                    <i class="bi bi-pencil-square me-1"></i> Edit Profile
+                    </a>
+                    <a th:href="@{/dashboard}" class="btn btn-outline-secondary btn-sm px-4">
+                    <i class="bi bi-arrow-left-circle me-1"></i> Back
+                    </a>
+                </div>
+
+                <div class="border rounded p-3 bg-light">
+                    <h5 class="fw-semibold mb-3">
+                    <i class="bi bi-person-circle me-2"></i> <span th:text="${username}"></span>
+                    </h5>
+
+                    <div class="text-end mb-3">
+                    <a th:href="@{/profile/password}" class="btn btn-warning btn-sm">
+                        <i class="bi bi-lock me-1"></i> Change Password
+                    </a>
+                    </div>
+
+                    <div class="mb-2">
+                    <strong>Last Name:</strong>
+                    <span th:text="${lastname}"></span>
+                    </div>
+                    <div class="mb-2">
+                    <strong>First Name:</strong>
+                    <span th:text="${firstname}"></span>
+                    </div>
+                    <div class="mb-2">
+                    <strong>Middle Name:</strong>
+                    <span th:text="${middlename}"></span>
+                    </div>
+                    <div class="mb-2">
+                    <strong>Suffix:</strong>
+                    <span th:text="${suffix}"></span>
+                    </div>
+                    <div>
+                    <strong>Role:</strong>
+                    <span class="badge bg-secondary" th:text="${role_name}"></span>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+            </div>
+        </div>
         </div>
     </body>
 </html>

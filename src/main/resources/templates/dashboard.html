@@ -8,35 +8,43 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <head th:replace="~{fragments :: head}"></head>
     
     <body>
-        <header th:replace="~{fragments :: header}"></header>
-        <div class="container-fluid text-center px-0">
-            
+        <!-- <header th:replace="~{fragments :: header}"></header> -->
+        <nav th:replace="~{fragments :: nav}"></nav>
+        <div class="container py-5 text-center">
+            <!-- <div class="card shadow-sm border-0 mx-auto" style="max-width: 700px;">
+                <div class="card-body">
+                    <h4 class="mb-4 fw-semibold text-primary">Navigation</h4>
 
-            <!-- <h1>Welcome, <span th:text="${firstname}"></span> <span th:text="${lastname}"></span>!</h1>
-            <p>Role: 
-                <span th:if="${role_id == 1}">Admin</span>
-                <span th:if="${role_id == 2}">Contractor</span>
-                <span th:if="${role_id == 3}">Engineer</span>
-                <span th:if="${role_id == 4}">Viewer</span>
-            </p>   -->
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
 
-            <!-- <a th:href="@{/profile}"><button class="btn btn-success">Profile</button></a> -->
-            <a th:href="@{/dashboard}"><button class="btn btn-secondary ">Dashboard</button></a>
-                <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
-                    <a th:href="@{/users}"><button class="btn btn-primary ">Users</button></a>
-                </span>
-                <span sec:authorize="hasRole('Admin') or hasRole('Engineer') or hasRole('Viewer')">
-                    <a th:href="@{/projects}"><button class="btn btn-warning ">Projects</button></a>
-                </span>
-                <span>
-                    <a th:href="@{/contractors}"><button class="btn btn-info ">Contractors</button></a>
-                </span>
-            
-            <!-- <form th:action="@{/logout}" method="post">
-                <button class="btn btn-danger" type="submit">Log Out</button>
-            </form> -->
+                        Dashboard
+                        <a th:href="@{/dashboard}" class="btn btn-outline-secondary px-4 py-2">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
 
+                        Users (Admin/Viewer only)
+                        <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
+                            <a th:href="@{/users}" class="btn btn-outline-primary px-4 py-2">
+                                <i class="bi bi-people me-2"></i> Users
+                            </a>
+                        </span>
+
+                        Projects (Admin/Engineer/Viewer only)
+                        <span sec:authorize="hasRole('Admin') or hasRole('Engineer') or hasRole('Viewer')">
+                            <a th:href="@{/projects}" class="btn btn-outline-warning px-4 py-2 text-dark">
+                                <i class="bi bi-folder2-open me-2"></i> Projects
+                            </a>
+                        </span>
+
+                        Contractors
+                        <a th:href="@{/contractors}" class="btn btn-outline-info px-4 py-2">
+                            <i class="bi bi-person-workspace me-2"></i> Contractors
+                        </a>
+                    </div>
+                </div>
+            </div> -->
         </div>
+        <!--  -->
        
         
 

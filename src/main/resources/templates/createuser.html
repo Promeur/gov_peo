@@ -11,9 +11,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css"/> -->
     <!-- </head> -->
     <body>
-        <div class="container-fluid text-center">
+    <nav th:replace="~{fragments :: nav}"></nav>
+        <!-- <div class="container-fluid text-center">
             <h2>Add New User</h2>
             <form th:action="@{/users/add}" th:object="${user}" method="post">
+                <label for="username">Username:</label>
+                <input type="text" th:field="*{username}" required><br>
                 <label for="lastname">Last Name:</label>    
                 <input type="text" th:field="*{lastname}" required><br>
                 <label for="firstname">First Name:</label>
@@ -40,6 +43,67 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
             <a th:href="@{/users}"><button>Back</button></a>
             
 
+        </div> -->
+        <div class="container my-5">
+            <div class="card shadow-sm border-0 mx-auto" style="max-width: 700px;">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0 text-center">Add New User</h4>
+                </div>
+
+                <div class="card-body px-5 py-4">
+                    <form th:action="@{/users/add}" th:object="${user}" method="post" class="needs-validation" >
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold">Username</label>
+                            <input type="text" id="username" th:field="*{username}" class="form-control" required>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="mb-3">
+                            <label for="lastname" class="form-label fw-semibold">Last Name</label>
+                            <input type="text" id="lastname" th:field="*{lastname}" class="form-control" required>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="mb-3">
+                            <label for="firstname" class="form-label fw-semibold">First Name</label>
+                            <input type="text" id="firstname" th:field="*{firstname}" class="form-control" required>
+                        </div>
+
+                        <!-- Middle Name & Suffix (side by side) -->
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label for="middlename" class="form-label fw-semibold">Middle Name</label>
+                                <input type="text" id="middlename" th:field="*{middlename}" class="form-control" placeholder="Leave blank if none">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="suffix" class="form-label fw-semibold">Suffix</label>
+                                <input type="text" id="suffix" th:field="*{suffix}" class="form-control" placeholder="Ex: Jr., II, etc.">
+                            </div>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="mb-4">
+                            <label for="role" class="form-label fw-semibold">Role</label>
+                            <select id="role" th:field="*{role}" class="form-select" required>
+                                <option value="">-- SELECT ROLE --</option>
+                                <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.name}"></option>
+                            </select>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/users}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-person-plus"></i> Add User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </body>
 </html>

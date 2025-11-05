@@ -16,7 +16,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import java.security.SecureRandom;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import java.util.List;
@@ -78,6 +77,8 @@ public class ProjectController {
             @PathVariable("id") Integer id,
             Model model){
         
+        User currentUser = userRepo.findById(loggedInUser.getId());
+        
         Projects project = projectRepo.findById(id);
         User created_by = userRepo.findById(project.getCreatedBy());
         Contractors contractors = contractorRepo.findById(project.getContractorId());
@@ -90,6 +91,12 @@ public class ProjectController {
         model.addAttribute("createdByRole", created_by.getRole().getName());
         model.addAttribute("createdBy", created_by);
         model.addAttribute("viewProject", project);
+        
+        model.addAttribute("username", currentUser.getUsername());
+        model.addAttribute("lastname", currentUser.getLastname());
+        model.addAttribute("firstname", currentUser.getFirstname());
+        model.addAttribute("suffix", currentUser.getSuffix());
+        model.addAttribute("role_id", currentUser.getRole().getId());
         return "viewproject";
         
     }
@@ -97,9 +104,18 @@ public class ProjectController {
     @GetMapping("/projects/add")
     public String addProjectForm(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
         
+        User currentUser = userRepo.findById(loggedInUser.getId());
         Projects project = new Projects();
+        List<Contractors> contractor = contractorRepo.findAll();
         
+        model.addAttribute("contractor", contractor);
         model.addAttribute("projects", project);
+        
+        model.addAttribute("username", currentUser.getUsername());
+        model.addAttribute("lastname", currentUser.getLastname());
+        model.addAttribute("firstname", currentUser.getFirstname());
+        model.addAttribute("suffix", currentUser.getSuffix());
+        model.addAttribute("role_id", currentUser.getRole().getId());
         return "addproject";
         
     }
@@ -124,6 +140,7 @@ public class ProjectController {
             @PathVariable("id") Integer id,
             Model model){
         
+        User currentUser = userRepo.findById(loggedInUser.getId());
         Projects project = projectRepo.findById(id);
         List<Contractors> contractor = contractorRepo.findAll();
         
@@ -133,6 +150,12 @@ public class ProjectController {
         
         model.addAttribute("contractor", contractor);
         model.addAttribute("project", project);
+        
+        model.addAttribute("username", currentUser.getUsername());
+        model.addAttribute("lastname", currentUser.getLastname());
+        model.addAttribute("firstname", currentUser.getFirstname());
+        model.addAttribute("suffix", currentUser.getSuffix());
+        model.addAttribute("role_id", currentUser.getRole().getId());
         return "editproject";
         
     }
@@ -144,10 +167,15 @@ public class ProjectController {
             @ModelAttribute("project") Projects project,
             Model model){
         
-        Projects updatedProject = projectRepo.findById(id);
+        Projects updatedProject = projectRepo.findById(id); 
         updatedProject.setProjectName(project.getProjectName());
         updatedProject.setDescription(project.getDescription());
+        updatedProject.setLocation(project.getLocation());
+        updatedProject.setStatus(project.getStatus());
         updatedProject.setContractorId(project.getContractorId());
+        updatedProject.setStartDate(project.getStartDate());
+        updatedProject.setEndDate(project.getEndDate());
+//        updatedProject.setContractorId(project.getContractorId());
         
         projectRepo.save(updatedProject);
         return "redirect:/projects/{id}";
@@ -198,9 +226,11 @@ public class ProjectController {
         
         Projects project = projectRepo.findById(id);
         
+        
         if(project == null){
             return "redirect:/projects?notfound";
         }
+        
         
         model.addAttribute("project", project);
         return "editprojstatus";

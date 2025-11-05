@@ -131,25 +131,25 @@ public class UserController {
         
         
         //username
-        String username = generateUsername(user.getFirstname(), user.getLastname());
+//        String username = generateUsername(user.getFirstname(), user.getLastname());
         
         String userFullName = "";
         
-        User existingUser = repo.findByUsername(username);
+        User existingUser = repo.findByUsername(user.getUsername());
         if(existingUser != null){
             model.addAttribute("errormessage", "Automated Username Generator detected that the Automated Username Already Exists. Please Manually Enter Your Username");
             model.addAttribute("user", user);
-            return "username";
+            return "redirect:/users/add";
         }
         
-        user.setUsername(username);
+//        user.setUsername(username);
         userFullName = user.getLastname() + ", " + user.getFirstname() + " " + user.getMiddlename();
         if(user.getSuffix() != null){
             userFullName = user.getLastname() + ", " + user.getFirstname() + " " + user.getMiddlename() + ", " + user.getSuffix();
         }
 
         saveUser(user);
-        saveAddUserLogs(user, log_date, log_summary, user_logs, userFullName, username, authentication);
+        saveAddUserLogs(user, log_date, log_summary, user_logs, userFullName, user.getUsername(), authentication);
         
         return "redirect:/users";
     }

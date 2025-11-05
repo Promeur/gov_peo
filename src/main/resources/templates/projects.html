@@ -13,8 +13,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
-        <header th:replace="~{fragments :: header}"></header>
-        <div>
+        <nav th:replace="~{fragments :: nav}"></nav>
+        <!-- <div>
             <div class="container-fluid text-center">
                 <a th:href="@{/dashboard}"><button class="btn btn-secondary">Dashboard</button></a>
                 <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
@@ -26,7 +26,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <span>
                     <a th:href="@{/contractors}"><button class="btn btn-info">Contractors</button></a>
                 </span>
-            </div>
+            </div> -->
             <h2>Projects</h2>
             <div sec:authorize="hasAnyRole('Admin', 'Engineer')">
             <!-- <a th:if="${#authentication != null and #authentication.principal.roleName == 'Admin'}" th:href="@{/users/add}"><button>Add User</button></a> -->
@@ -53,76 +53,72 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <tr th:each="project : ${projects}">
                         <!-- <form action="" method="post"> -->
                             <td>
-                                <div class="d-flex">
+                                <div class="d-flex flex-wrap gap-2">
+                                    <!-- View Button -->
                                     <form th:action="@{'/projects/' + ${project.id}}" method="get">
-                                        <button class="btn btn-info" type="submit">View</button>
+                                        <button class="btn btn-sm btn-info" type="submit">
+                                            <i class="bi bi-eye"></i> View
+                                        </button>
                                     </form>
-                                    <!-- <button class="btn btn-info" type="submit">View</button> -->
-                                <!-- </span> -->
-                                <!-- <span sec:authorize="hasRole('Admin')"> -->
-                                    <!-- <div class="d-flex" sec:authorize="hasRole('Admin')"> -->
-                                        <a th:if="${project.contractorId == null}" th:href="@{'/projects/' + ${project.id} + '/add/contractor'}"><button  class="btn btn-success">Add Contractor</button></a>
-                                        <!-- <button th:if="${project.startDate == null}" class="btn btn-primary">Add Start Date</button> -->
-                                        <!-- <button th:if="${project.endDate == null}" class="btn btn-primary">Add End Date</button> -->
-                                        <!-- <button th:if="${project.location == null}" class="btn btn-primary">Add Location</button> -->
-                                        <!-- <form th:action="@{'/users/edit/' + ${user.id}}" method="get">
-                                            <button class="btn btn-warning" type="submit">Edit</button>
-                                        </form> -->
-                                        <a th:href="@{'/projects/' + ${project.id} + '/edit'}"><button class="btn btn-warning" type="submit">Edit</button></a>
-                                        <!-- <form 
-                                            th:action="@{'/users/remove/' + ${user.id}}" 
-                                            onsubmit="return confirm('Are You Sure You Want To Delete User?');"
-                                            method="post"
-                                            >
-                                            <button class="btn btn-danger" type="submit">Remove</button>
-                                        </form>                                           -->
-                                        <button class="btn btn-danger" type="submit">Remove</button>
-                                    <!-- </div> -->
 
+                                    <!-- Admin Buttons -->
+                                    <div sec:authorize="hasRole('Admin')" class="d-flex flex-wrap gap-2">
+                                        <!-- <a th:if="${project.contractorId == null}" 
+                                        th:href="@{'/projects/' + ${project.id} + '/add/contractor'}"
+                                        class="btn btn-sm btn-success">
+                                            <i class="bi bi-person-plus"></i> Add Contractor
+                                        </a> -->
+
+                                        <a th:href="@{'/projects/' + ${project.id} + '/edit'}" 
+                                        class="btn btn-sm btn-warning text-white">
+                                            <i class="bi bi-pencil-square"></i> Edit
+                                        </a>
+
+                                        <form th:action="@{'/projects/remove/' + ${project.id}}" 
+                                            method="post" 
+                                            onsubmit="return confirm('Are you sure you want to remove this project?');">
+                                            <button class="btn btn-sm btn-danger" type="submit">
+                                                <i class="bi bi-trash"></i> Remove
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
-                                
                             </td>
-                            <td th:text="${project.projectName}"></td>
-                            <!-- <td th:text="${user.firstname}"></td>
-                            <td th:text="${user.middlename}"></td>
-                            <td th:text="${user.lastname}"></td> -->
-                            <!-- <td th:text="${user.firstname} + ' ' + ${(user.middlename?.substring(0,1) ?: '')} + '. ' + ${user.lastname}"></td> -->
+
+                            <!-- Project Name -->
+                            <td class="fw-semibold text-capitalize" th:text="${project.projectName}"></td>
+
+                            <!-- Project Status -->
                             <td>
-                                <strong>
-                                    <span 
-                                        th:if="${project.status} == 'Pending'" 
-                                        class="text-uppercase text-warning" 
-                                        th:text="${project.status}">
-                                    </span>
-                                    <span 
-                                        th:if="${project.status} == 'Ongoing'" 
-                                        class="text-uppercase text-primary" 
-                                        th:text="${project.status}">
-                                    </span>
-                                    <span 
-                                        th:if="${project.status} == 'Completed'" 
-                                        class="text-uppercase text-success" 
-                                        th:text="${project.status}">
-                                    </span>
-                                    <span 
-                                        th:if="${project.status} == 'Cancelled'" 
-                                        class="text-uppercase text-danger" 
-                                        th:text="${project.status}">
-                                    </span>
-                                </strong>
+                                <span th:switch="${project.status}" class="fw-bold text-uppercase">
+                                    <span th:case="'Pending'" class="text-warning" th:text="${project.status}"></span>
+                                    <span th:case="'Ongoing'" class="text-primary" th:text="${project.status}"></span>
+                                    <span th:case="'Completed'" class="text-success" th:text="${project.status}"></span>
+                                    <span th:case="'Cancelled'" class="text-danger" th:text="${project.status}"></span>
+                                </span>
                             </td>
-                            <td >
+
+                            <!-- Start Date -->
+                            <td>
                                 <span th:text="${project.startDate}"></span>
-                                <div class="d-flex" sec:authorize="hasRole('Admin')">
-                                    <button th:if="${project.startDate == null}" class="btn btn-secondary">Add Start Date</button>
-                                </div>
+                                <!-- <div sec:authorize="hasRole('Admin')" class="mt-2">
+                                    <a th:if="${project.startDate == null}" href="#" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-calendar-plus"></i> Add Start Date
+                                    </a>
+                                </div> -->
                             </td>
+
+                            <!-- End Date -->
                             <td>
                                 <span th:text="${project.endDate}"></span>
-                                <div class="d-flex" sec:authorize="hasRole('Admin')">
-                                    <button th:if="${project.endDate == null}" class="btn btn-secondary">Add End Date</button>
-                                </div>
-                            </td>  
+                                <!-- <div sec:authorize="hasRole('Admin')" class="mt-2">
+                                    <a th:if="${project.endDate == null}" href="#" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-calendar-plus"></i> Add End Date
+                                    </a>
+                                </div> -->
+                            </td>
+
+                            <!-- Contractor -->
                             <td>
                                 <span th:if="${project.contractorId != null}" th:text="${project.contractor.contractorName}"></span>
                             </td>                          
@@ -134,7 +130,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         </div>
         <script>
             $(document).ready(function(){
-                $('projectsTablePeo').DataTable();
+                $('#projectsTablePeo').DataTable();
             });
         </script>
     </body>

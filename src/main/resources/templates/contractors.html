@@ -12,9 +12,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
-        <header th:replace="~{fragments :: header}"></header>
+        <nav th:replace="~{fragments :: nav}"></nav>
         <div>
-            <div class="container-fluid text-center">
+            <!-- <div class="container-fluid text-center">
                 <a th:href="@{/dashboard}"><button class="btn btn-secondary">Dashboard</button></a>
                 <span sec:authorize="hasRole('Admin') or hasRole('Viewer')">
                     <a th:href="@{/users}"><button class="btn btn-primary">Users</button></a>
@@ -25,11 +25,11 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <span>
                     <a th:href="@{/contractors}"><button class="btn btn-info">Contractors</button></a>
                 </span>
-            </div>
+            </div> -->
             <div>
                 
             <h2>Contractors</h2>
-            <div sec:authorize="hasAnyRole('Admin', 'Engineer')">
+            <div sec:authorize="hasRole('Admin')">
             <!-- <a th:if="${#authentication != null and #authentication.principal.roleName == 'Admin'}" th:href="@{/users/add}"><button>Add User</button></a> -->
                 <!-- <a th:href="@{/users/add}"><button class="btn btn-success">Add User</button></a> -->
                  <a th:href="@{/contractors/add}"><button class="btn btn-success">Add New Contractor</button></a>
@@ -54,48 +54,54 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <tr th:each="contractor : ${contractors}">
                         <!-- <form action="" method="post"> -->
                             <td>
-                                <div class="d-flex">
-                                    <!-- <form th:action="@{'/projects/' + ${project.id}}" method="get"> -->
-                                        <button class="btn btn-info" type="submit">View</button>
-                                    <!-- </form> -->
-                                    <!-- <button class="btn btn-info" type="submit">View</button> -->
-                                <!-- </span> -->
-                                <!-- <span sec:authorize="hasRole('Admin')"> -->
-                                    <div class="d-flex" sec:authorize="hasRole('Admin')">
-                                        <!-- <form th:action="@{'/users/edit/' + ${user.id}}" method="get">
-                                            <button class="btn btn-warning" type="submit">Edit</button>
-                                        </form> -->
-                                        <button class="btn btn-warning" type="submit">Edit</button>
-                                        <!-- <form 
-                                            th:action="@{'/users/remove/' + ${user.id}}" 
-                                            onsubmit="return confirm('Are You Sure You Want To Delete User?');"
-                                            method="post"
-                                            >
-                                            <button class="btn btn-danger" type="submit">Remove</button>
-                                        </form>                                           -->
-                                        <button class="btn btn-danger" type="submit">Remove</button>
-                                    </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <!-- View Button -->
+                                    <button class="btn btn-sm btn-info">
+                                        <i class="bi bi-eye"></i> View
+                                    </button>
 
+                                    <!-- Admin Buttons -->
+                                    <div sec:authorize="hasRole('Admin')" class="d-flex flex-wrap gap-2">
+                                        <button class="btn btn-sm btn-warning text-white">
+                                            <i class="bi bi-pencil-square"></i> Edit
+                                        </button>
+
+                                        <form 
+                                            th:action="@{'/contractors/remove/' + ${contractor.id}}" 
+                                            method="post"
+                                            onsubmit="return confirm('Are you sure you want to remove this contractor?');">
+                                            <button class="btn btn-sm btn-danger" type="submit">
+                                                <i class="bi bi-trash"></i> Remove
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
-                                
                             </td>
-                            <td th:text="${contractor.contractorName}"></td>
-                            <!-- <td th:text="${user.firstname}"></td>
-                            <td th:text="${user.middlename}"></td>
-                            <td th:text="${user.lastname}"></td> -->
-                            <!-- <td th:text="${user.firstname} + ' ' + ${(user.middlename?.substring(0,1) ?: '')} + '. ' + ${user.lastname}"></td> -->
-                            <td>
-                                
-                                <span 
-                                        
-                                     
-                                    th:text="${contractor.address}">
-                                </span>
-                                    
-                            </td>
+
+                            <!-- Contractor Name -->
+                            <td class="fw-semibold text-capitalize" th:text="${contractor.contractorName}"></td>
+
+                            <!-- Address -->
+                            <td class="text-muted" th:text="${contractor.address}"></td>
+
+                            <!-- Contact Person -->
                             <td th:text="${contractor.contactPerson}"></td>
-                            <td th:text="${contractor.contactNumber}"></td>
-                            <td th:text="${contractor.email}"></td>                            
+
+                            <!-- Contact Number -->
+                            <td>
+                                <span class="text-nowrap">
+                                    <i class="bi bi-telephone me-1 text-secondary"></i>
+                                    <span th:text="${contractor.contactNumber}"></span>
+                                </span>
+                            </td>
+
+                            <!-- Email -->
+                            <td>
+                                <a th:href="'mailto:' + ${contractor.email}" class="text-decoration-none">
+                                    <i class="bi bi-envelope me-1 text-secondary"></i>
+                                    <span th:text="${contractor.email}"></span>
+                                </a>
+                            </td>                            
                         <!-- </form> -->
                     </tr>
                 </tbody>
@@ -104,7 +110,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         </div>
         <script>
             $(document).ready(function(){
-                $('contractorsTablePeo').DataTable();
+                $('#contractorsTablePeo').DataTable();
             });
         </script>
         </div>

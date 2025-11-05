@@ -75,6 +75,35 @@ public class LogsService {
 //    @Autowired
 //    private 
     
+    public void saveProjectLogs(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            Projects project,
+            Integer log_action,
+            Integer log_type,
+            String details){
+        
+        LogDate log_date = new LogDate();
+        LogSummary log_summary = new LogSummary();
+        ContractorsLogs contractors_logs = new ContractorsLogs();
+        
+        LocalDateTime logDateTime = java.time.LocalDateTime.now();
+        
+        log_date.setLogDateTime(logDateTime);
+        log_date.setLogActionId(log_action);
+        log_date.setLogTypeId(log_type);
+        
+        log_dateRepo.save(log_date);
+        
+        log_summary.setLogDateId(log_date.getId());
+        log_summary.setLogActionId(log_action);
+        log_summary.setLogTypeId(log_type);
+        log_summary.setDetails(details);
+        log_summary.setChangedBy(loggedInUser.getId());
+        
+        log_summaryRepo.save(log_summary);
+        
+    }
+    
     public void saveContractorLogs(
             @AuthenticationPrincipal CustomUserDetails loggedInUser, 
             Contractors contractor,

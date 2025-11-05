@@ -11,7 +11,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     </head>
     <body>
-        <div class="container-fluid text-center">
+    <nav th:replace="~{fragments :: nav}"></nav>
+        <!-- <div class="container-fluid text-center">
             <h2>Edit User Profile</h2>
             <form th:action="@{'/users/edit/' + ${editUser.id}}" th:object="${editUser}" method="post">
                 <label for="username">Username:</label>
@@ -37,9 +38,61 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <button type="submit">Save</button>
             </form>
             <a th:href="@{/users}"><button>Back</button></a>
-            <div>
-                <!-- <a href=""><button>Edit Role</button></a> -->
+            
+        </div> -->
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                    <h3 class="text-center mb-4">Edit User Profile</h3>
+
+                    <form th:action="@{'/users/edit/' + ${editUser.id}}" th:object="${editUser}" method="post">
+                        
+                        <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Username</label>
+                        <input type="text" th:field="*{username}" id="username" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                        <label for="lastname" class="form-label fw-semibold">Last Name</label>
+                        <input type="text" th:field="*{lastname}" id="lastname" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                        <label for="firstname" class="form-label fw-semibold">First Name</label>
+                        <input type="text" th:field="*{firstname}" id="firstname" class="form-control" required>
+                        </div>
+
+                        <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="middlename" class="form-label fw-semibold">Middle Name</label>
+                            <input type="text" th:field="*{middlename}" id="middlename" class="form-control" placeholder="Leave blank if none">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="suffix" class="form-label fw-semibold">Suffix</label>
+                            <input type="text" th:field="*{suffix}" id="suffix" class="form-control" placeholder="e.g. Jr., II">
+                        </div>
+                        </div>
+
+                        <div class="mb-4">
+                        <label for="role" class="form-label fw-semibold">Role</label>
+                        <select id="role" th:field="*{role}" class="form-select">
+                            <option value="" disabled selected th:text="${roleName}">-- Select Role --</option>
+                            <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.name}"></option>
+                        </select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a th:href="@{/users}" class="btn btn-outline-secondary">Back</a>
+                        </div>
+
+                    </form>
+                    </div>
+                </div>
+                </div>
             </div>
-        </div>
+            </div>
     </body>
 </html>
