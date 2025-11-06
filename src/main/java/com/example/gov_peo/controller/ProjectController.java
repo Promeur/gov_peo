@@ -22,6 +22,8 @@ import java.util.List;
 
 import com.example.gov_peo.config.CustomUserDetails;
 
+import com.example.gov_peo.service.LogsService;
+
 import com.example.gov_peo.model.User;
 import com.example.gov_peo.repository.UserRepository;
 
@@ -71,6 +73,9 @@ public class ProjectController {
     @Autowired
     private UserLogsRepository userlogsRepo;
     
+    @Autowired
+    private LogsService logsService;
+    
     @GetMapping("/projects/{id}")
     public String viewProjects(
             @AuthenticationPrincipal CustomUserDetails loggedInUser,
@@ -116,6 +121,8 @@ public class ProjectController {
         model.addAttribute("firstname", currentUser.getFirstname());
         model.addAttribute("suffix", currentUser.getSuffix());
         model.addAttribute("role_id", currentUser.getRole().getId());
+        
+        
         return "addproject";
         
     }
@@ -126,10 +133,15 @@ public class ProjectController {
             @ModelAttribute("projects") Projects project,
             Model model){
         
+        Contractors assContractor = contractorRepo.findById(project.getId());
+        String details = loggedInUser.getRoleName() + " " + loggedInUser.getUsername() + " added Project " + project.getProjectName() + ".";
+        
         project.setCreatedBy(loggedInUser.getId());
         project.setCreatedAt(java.time.LocalDateTime.now());
         
         projectRepo.save(project);
+        logsService.saveProjectLogs(loggedInUser,project,1,2,details);
+        
         return "redirect:/projects";
         
     }
