@@ -58,12 +58,16 @@ public class SecurityConfig {
 //            .httpBasic(basic -> basic.disable()); // Disable HTTP Basic
                 
             .authorizeHttpRequests(auth -> auth
+<<<<<<< Updated upstream
                 .requestMatchers("/users/add").hasRole("Admin")
                 .requestMatchers("/users/edit/**").hasRole("Admin")
                 .requestMatchers("/users/remove/**").hasRole("Admin")
                 .requestMatchers("/users/view/**").hasAnyRole("Admin", "Viewer")
 //                .requestMatchers("/projects/**").hasAnyRole("Admin", "Engineer")
                 .requestMatchers("/contractors/add").hasAnyRole("Admin", "Engineer")
+=======
+//                .requestMatchers("/users/add").hasRole("Admin")
+>>>>>>> Stashed changes
                 .requestMatchers("/login","/css/**","/js/**", "/images/**").permitAll()
                 .anyRequest().authenticated()
             )

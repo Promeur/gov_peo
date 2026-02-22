@@ -119,6 +119,28 @@ public class UserController {
     @GetMapping("/users/add")
     public String showAddUserForm(Model model, Authentication authentication){
 
+<<<<<<< Updated upstream
+=======
+//        if(userDetails.getRoleId() != 1){
+//            return "redirect:/dashboard";
+//        }
+//        if(userDetails.getRoleId() == 4){
+//            return "redirect:/users";
+//        }
+        
+        switch(userDetails.getRoleId()){
+            case 2:
+                return "redirect:/dashboard";
+            case 3:
+                return "redirect:/dashboard";
+//                break;
+            case 4:
+                return "redirect:/users";
+            default:
+                break;
+        }
+        
+>>>>>>> Stashed changes
         model.addAttribute("user", new User());
         model.addAttribute("roles", rolesRepo.findAll());
         return "createuser";
