@@ -70,6 +70,34 @@ public class ProjectController {
     @Autowired
     private UserLogsRepository userlogsRepo;
     
+    @GetMapping("/projects/add")
+    public String addProjectForm(@AuthenticationPrincipal CustomUserDetails loggedInUser, Model model){
+        
+        model.addAttribute("project", new Projects());
+        return "addproject";
+        
+    }
+    
+    @PostMapping("/projects/add")
+    public String addProject(
+            @AuthenticationPrincipal CustomUserDetails loggedInUser,
+            @ModelAttribute("project") Projects project,
+            Model model){
+        
+//        Contractors contractor_id = new Contractors();
+//        contractor_id.setId(null);
+//        project.setContractor_id(contractor_id);
+        
+//        User created_by = new User();
+//        created_by.setId(loggedInUser.getId());
+//        project.setCreatedBy(created_by);
+//        proje
+        
+        projectRepo.save(project);
+        return "redirect:/projects";
+        
+    }
+    
     @GetMapping("/projects/{id}")
     public String viewProjects(
             @AuthenticationPrincipal CustomUserDetails loggedInUser,
@@ -77,8 +105,8 @@ public class ProjectController {
             Model model){
         
         Projects project = projectRepo.findById(id);
-        User created_by = userRepo.findById(project.getCreatedBy().getId());
-        Contractors contractors = contractorRepo.findById(project.getContractor().getId());
+        User created_by = userRepo.findById(project.getCreatedBy());
+        Contractors contractors = contractorRepo.findById(project.getContractorId());
         
         if(project == null){
             return "redirect:/projects?projectnotfound";

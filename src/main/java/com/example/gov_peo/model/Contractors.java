@@ -21,9 +21,8 @@ public class Contractors {
     @Column(name = "id")
     private Integer id;
     
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
+    @Column(name = "user_id")
+    private Integer user_id;
     
     @Column(name = "contractor_name")
     private String contractor_name;
@@ -47,8 +46,8 @@ public class Contractors {
     public Integer getId(){return id;}
     public void setId(Integer id){this.id=id;}
     
-    public User getUser(){return user;}
-    public void setUser(User user){this.user=user;}
+    public Integer getUserId(){return user_id;}
+    public void setUser(Integer user_id){this.user_id=user_id;}
     
     public String getContractorName(){return contractor_name;}
     public void setContractorName(String contractor_name){this.contractor_name=contractor_name;}
