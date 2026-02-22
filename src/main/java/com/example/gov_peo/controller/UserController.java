@@ -126,7 +126,11 @@ public class UserController {
     
     //handle form submission
     @PostMapping("/users/add")
+<<<<<<< Updated upstream
     public String addUser(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, UserLogs user_logs, Model model, Authentication authentication){
+=======
+    public String addUser(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, Model model, Authentication authentication){
+>>>>>>> Stashed changes
         
         
         
@@ -149,13 +153,21 @@ public class UserController {
         }
 
         saveUser(user);
+<<<<<<< Updated upstream
         saveAddUserLogs(user, log_date, log_summary, user_logs, userFullName, username, authentication);
+=======
+        saveAddUserLogs(user, log_date, log_summary, userFullName, username, authentication);
+>>>>>>> Stashed changes
         
         return "redirect:/users";
     }
     
     @PostMapping("/users/username")
+<<<<<<< Updated upstream
     public String enterUsername(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, UserLogs user_logs, Model model, Authentication authentication){
+=======
+    public String enterUsername(@ModelAttribute User user, LogDate log_date, LogSummary log_summary, Model model, Authentication authentication){
+>>>>>>> Stashed changes
         String username = user.getUsername();
         String userFullName = "";
         User existingUser = repo.findByUsername(user.getUsername());
@@ -175,7 +187,11 @@ public class UserController {
 
         // Otherwise, proceed with save
         saveUser(user);
+<<<<<<< Updated upstream
         saveAddUserLogs(user, log_date, log_summary, user_logs, userFullName, username, authentication);
+=======
+        saveAddUserLogs(user, log_date, log_summary, userFullName, username, authentication);
+>>>>>>> Stashed changes
         return "redirect:/users";
     }
     
@@ -527,7 +543,11 @@ public class UserController {
         log_summary.setLogDateId(log_date.getId());
         log_summary.setLogActionId(1);
         log_summary.setLogTypeId(1);
+<<<<<<< Updated upstream
         log_summary.setDetails(userDetails.getRoleName()+" "+userDetails.getUsername()+" added user "+username+" ("+fullname+")");
+=======
+        log_summary.setDetails("Added user "+username+" ("+fullname+")");
+>>>>>>> Stashed changes
         log_summary.setChangedBy(userDetails.getId());
         
         logsummaryRepo.save(log_summary);
@@ -535,6 +555,7 @@ public class UserController {
         user_logs.setUserId(user.getId());
         user_logs.setLogTypeId(1);
         user_logs.setLogActionId(1);
+<<<<<<< Updated upstream
         user_logs.setLogDateId(log_date.getId());
         user_logs.setLogSummaryId(log_summary.getId());
         user_logs.setRoleId(user.getRole().getId());
@@ -643,6 +664,10 @@ public class UserController {
         user_logs.setCreatedAt(user.getCreatedAt());
         
         userlogsRepo.save(user_logs);
+=======
+        user_logs.setLogSummaryId(log_summary.getId());
+        
+>>>>>>> Stashed changes
         
 
         // LocalDateTime logDateTimeId = logdateRepo.findByDateTime(logDateTime).getId();

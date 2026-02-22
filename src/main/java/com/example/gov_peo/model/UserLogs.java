@@ -20,7 +20,7 @@ public class UserLogs {
     @Column(name = "id")
     private Integer id;
     
-    @Column(name = "user_id", nullable = true)
+    @Column(name = "user_id")
     private Integer user_id;
     
     @Column(name = "log_type_id")
@@ -100,7 +100,7 @@ public class UserLogs {
     public void setPassword(String password) { this.password = password; }
     
     public Integer getRoleId() { return role_id; }
-    public void setRoleId(Integer role_id) { this.role_id = role_id; }
+    public void setRole(Integer role_id) { this.role_id = role_id; }
     
     public LocalDateTime getCreatedAt() { return created_at; }
     public void setCreatedAt(LocalDateTime created_at) { this.created_at = created_at; }
