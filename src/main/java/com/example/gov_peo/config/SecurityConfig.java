@@ -23,6 +23,8 @@ import org.springframework.security.web.access.AccessDeniedHandler;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.security.authentication.AuthenticationManager;
+
 //@Configuration
 /**
  *
@@ -110,5 +112,6 @@ public class SecurityConfig {
             response.sendRedirect("/users");
         };
     }
+    
     
 }
