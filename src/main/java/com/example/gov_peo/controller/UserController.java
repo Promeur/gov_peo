@@ -14,9 +14,13 @@ import org.springframework.ui.Model;
 //import org.springframework.web.bind.anno
 
 import org.springframework.security.core.Authentication;
+<<<<<<< Updated upstream
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import java.security.SecureRandom;
+=======
+// import java.security.SecureRandom;
+>>>>>>> Stashed changes
 // import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -25,10 +29,14 @@ import com.example.gov_peo.config.CustomUserDetails;
 import com.example.gov_peo.model.User;
 import com.example.gov_peo.repository.UserRepository;
 
+<<<<<<< Updated upstream
 import com.example.gov_peo.model.Contractors;
 import com.example.gov_peo.repository.ContractorsRepository;
 
 import com.example.gov_peo.model.Roles;
+=======
+// import com.example.gov_peo.model.Roles;
+>>>>>>> Stashed changes
 import com.example.gov_peo.repository.RolesRepository;
 
 import com.example.gov_peo.model.LogDate;
@@ -40,7 +48,7 @@ import com.example.gov_peo.repository.LogSummaryRepository;
 import com.example.gov_peo.model.UserLogs;
 import com.example.gov_peo.repository.UserLogsRepository;
 
-import java.util.List;
+// import java.util.List;
 
 //@RestController
 //@RequestMapping("/api/users")
@@ -653,14 +661,14 @@ public class UserController {
         return (lastname + firstname + "_peo").toLowerCase().replaceAll("\\s+","");
     }
     
-    private String generateRandomPassword(int length){
-        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
-        SecureRandom random = new SecureRandom();
-        StringBuilder sb = new StringBuilder();
-        for(int i = 0; i<length; i++){
-            sb.append(chars.charAt(random.nextInt(chars.length())));
-        }
-        return sb.toString();
-    }
+    // private String generateRandomPassword(int length){
+    //     String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+    //     SecureRandom random = new SecureRandom();
+    //     StringBuilder sb = new StringBuilder();
+    //     for(int i = 0; i<length; i++){
+    //         sb.append(chars.charAt(random.nextInt(chars.length())));
+    //     }
+    //     return sb.toString();
+    // }
     
 }

@@ -6,7 +6,7 @@ package com.example.gov_peo.repository;
 
 import com.example.gov_peo.model.LogDate;
 import org.springframework.data.jpa.repository.JpaRepository;
-import java.time.LocalDateTime;
+// import java.time.LocalDateTime;
 
 /**
  *
