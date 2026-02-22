@@ -9,26 +9,27 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 <!--    <title>Login</title>-->
 </head>
 <body>
-    <div class="container-fluid text-center">
-        <h2>Please log in</h2>
-        <form th:action="@{/login}" method="post">
-            <div class="d-flex w-100 justify-content-center">
-                <div>
-                    <label class="mt-1 mb-1">Username:</label><br>
-                    <label class="mt-2">Password:</label>
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-sm">
+            <h2 class="text-4xl font-bold mb-8 text-center">Log In</h2>
+            <form th:action="@{/login}" method="post">
+                <div class="w-full">
+                    <div class="grid gap-4 items-center" style="grid-template-columns: auto 1fr;">
+                        <label class="text-left pr-2">Username:</label>
+                        <input type="text" name="username" class="w-full border border-gray-300 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-blue-200"/>
+                        <label class="text-left pr-2">Password:</label>
+                        <input type="password" name="password" class="w-full border border-gray-300 rounded px-3 py-1 focus:outline-none focus:ring-2 focus:ring-blue-200"/>
+                    </div>
                 </div>
-                <div>
-                    <input type="text" name="username"/><br>
-                    <input class="mt-2" type="password" name="password"/>
+
+                <div class="mt-4 text-center">
+                    <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded" type="submit">Login</button>
                 </div>
-            </div>
-            
-            <div class="mt-2">
-                <button type="submit">Login</button>
-            </div>
-            <p th:if="${param.error}">Invalid username or password.</p>
-            <p th:if="${param.logout}">You have been logged out.</p>
-        </form>
+
+                <p th:if="${param.error}" class="text-red-600 text-center mt-3">Invalid username or password.</p>
+                <p th:if="${param.logout}" class="text-center mt-2">You have been logged out.</p>
+            </form>
+        </div>
     </div>
     
     
