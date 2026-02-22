@@ -6,7 +6,6 @@ package com.example.gov_peo.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -14,22 +13,11 @@ import java.time.format.DateTimeFormatter;
  */
 
 @Entity
-@Table(name="users")
-public class User {
+@Table(name = "users_logs")
+public class UserLog {
+    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    
-    //this will not show up in index.html
-    
-//    @Column(columnDefinition ="INT")
-//    private Integer id;
-//    
-//    private String lastname;
-//    private String firstname;
-//    private String middlename;
-    
-    //so use this
-    
     @Column(name = "id")
     private Integer id;
 
@@ -51,9 +39,8 @@ public class User {
     @Column(name = "password")
     private String password;
     
-    @ManyToOne
-    @JoinColumn(name = "role_id")
-    private Roles role;
+    @Column(name = "role_id")
+    private Integer role_id;
     
     @Column(name = "created_at")
     private LocalDateTime created_at;
@@ -82,16 +69,11 @@ public class User {
     public String getPassword(){ return password; }
     public void setPassword(String password) { this.password = password; }
     
-    public Roles getRole() { return role; }
-    public void setRole(Roles role) { this.role = role; }
+    public Integer getRoleId() { return role_id; }
+    public void setRoleId(Integer role_id) { this.role_id = role_id; }
     
     public LocalDateTime getCreatedAt() { return created_at; }
     public void setCreatedAt(LocalDateTime created_at) { this.created_at = created_at; }
     
+    
 }
-
-//@Entity
-//@Table(name="roles")
-//public class Roles{
-//    
-//}
